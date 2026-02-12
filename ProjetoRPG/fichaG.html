@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha Magos & Grimórios</title>
+    <style>
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            /* Sugestão de fonte que combina com o estilo (se tiver instalada ou importada) */
+            font-family: 'Cinzel', serif; 
+        }
+
+        .ficha-container {
+            /* Tamanho A4 padrão para tela (proporção correta) */
+            width: 794px; 
+            height: 1123px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            
+            /* --- S U A   I M A G E M --- */
+            /* Certifique-se que o nome do arquivo está EXATO aqui */
+            background-image: url('ficha-M-G.png'); 
+            
+            /* Garante que a imagem cubra tudo sem distorcer a proporção */
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-color: white;
+        }
+
+        /* ESTILO DOS CAMPOS DE TEXTO (FINAL) */
+        .campo {
+            position: absolute;
+            
+            /* Fundo 100% transparente */
+            background: transparent;
+            
+            /* SEM BORDA */
+            border: none; 
+            
+            /* Estilo do texto */
+            font-size: 14px; /* Ajuste o tamanho conforme sua imagem */
+            font-weight: bold;
+            color: #000; /* Cor do texto (preto) */
+            padding: 0 2px;
+            outline: none; /* Remove a linha azul ao clicar */
+        }
+        
+        /* Ajuste para campos numéricos (atributos) ficarem centralizados */
+        .campo-num {
+            text-align: center;
+        }
+
+        /* AJUDA VISUAL: Mostra um fundo amarelo suave só quando passa o mouse
+           para saber onde clicar. Se não quiser, apague esse bloco .campo:hover */
+        .campo:hover, .campo:focus {
+            background-color: rgba(255, 255, 0, 0.1); 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ficha-container">
+        
+        <input type="text" class="campo" 
+               style="top: 100px; left: 50px; width: 200px;" 
+               placeholder="Ex: Jogador">
+        
+        <input type="text" class="campo" 
+               style="top: 150px; left: 50px; width: 200px;" 
+               placeholder="Ex: Personagem">
+
+
+        <input type="text" class="campo campo-num" 
+               style="top: 400px; left: 50px; width: 30px; height: 20px;" value="0">
+               
+        <input type="text" class="campo campo-num" 
+               style="top: 400px; left: 120px; width: 30px; height: 20px;" value="0">
+               
+        <input type="text" class="campo campo-num" 
+               style="top: 430px; left: 80px; width: 40px; height: 30px; font-size: 20px;" value="10">
+
+        </div>
+
+</body>
+</html>

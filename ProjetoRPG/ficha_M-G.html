@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha Magos & Grimórios - Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #525659;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: auto; 
+        }
+
+        .ficha-wrapper {
+            position: relative;
+            width: 2480px; 
+            height: 3508px;
+            flex-shrink: 0;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            margin-bottom: 50px;
+            overflow: hidden;
+        }
+
+        .ficha-img {
+            width: 100%; height: 100%; display: block; pointer-events: none;
+        }
+
+        .campo {
+            position: absolute;
+            background: transparent;
+            border: none;
+            font-size: 38px; 
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: bold;
+            color: #000;
+            padding: 0 5px;
+            outline: none;
+            box-sizing: border-box;
+            line-height: 100%;
+            transition: top 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), left 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+        
+        .campo-num { text-align: center; }
+
+        @media print {
+            body { padding: 0; background: none; }
+            .ficha-wrapper { margin: 0; box-shadow: none; page-break-after: always; }
+        }
+
+
+
+        /* Centraliza o texto horizontalmente */
+.centro {
+    text-align: center;
+}
+
+/* --- CORREÇÃO DE TAMANHOS (LETRAS MAIORES) --- */
+
+/* 1. Para as Perícias (Os zeros ao lado das caixinhas de check) */
+.mini {
+    font-size: 26px !important; /* Aumentei de 18px para 28px */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900; /* Negrito PESADO */
+    color: #000;
+    text-align: center;
+    line-height: 100%;
+    /* Dica: Um fundo branco semi-transparente ajuda a ler se passar da linha */
+    background-color: rgba(255, 255, 255, 0.3); 
+}
+
+/* 2. Para os Status de Cima "AA" (Totais) */
+.status-top {
+    font-size: 34px !important; /* Aumentei de 24px para 34px */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;
+    text-align: center;
+    color: #111;
+    padding-top: 0;
+}
+
+/* 3. Para o Coração Pequeno (Extra HP) */
+.extra-tiny {
+    font-size: 30px !important; /* Aumentei de 20px para 30px */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: bold;
+    text-align: center;
+    line-height: 38px; /* Centraliza na altura da caixa */
+}
+
+/* 4. Para Bola/Escudo Extras (Extra MP/Def) */
+.extra-medium {
+    font-size: 42px !important; /* Aumentei de 32px para 42px */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: bold;
+    text-align: center;
+    line-height: 77px; /* Centraliza na altura da caixa */
+}
+
+/* --- ADICIONE ISSO NO SEU CSS --- */
+
+/* Para o Cabeçalho (Nome, Raça, Nível...) - Mais robusto */
+.campo-header {
+    font-size: 42px !important;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #000;
+    padding-left: 5px;
+    font-weight: 700; /* Negrito mais forte */
+}
+
+/* Para os Status Principais (Coração Grande, Bola de Mana, Escudão) */
+.status-big {
+    font-size: 65px !important; /* BEM GRANDE */
+    text-align: center;
+    font-family: 'Roboto Condensed', sans-serif; /* Fonte estilosa para números */
+    font-weight: bold;
+    color: #000000;
+    background: transparent;
+    line-height: 100%; /* Centraliza verticalmente */
+}
+
+/* Para os Status Extras (Coração Pequeno, Escudinho) */
+.status-small {
+    font-size: 40px !important;
+    text-align: center;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Para as Caixas de Texto (Deslocamento, Tamanho) */
+.status-box {
+    font-size: 45px !important;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* --- CLASSE PARA OS ATRIBUTOS (TREVOS) --- */
+.atributo {
+    font-size: 38px !important;  /* Fonte bem grande para destacar */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;            /* Negrito */
+    text-align: center;
+    color: #000;
+    line-height: 100%;
+    padding: 0;
+    background: transparent;     /* Garante que vê o fundo */
+}
+
+/* --- SUPER CHECKBOX (Para garantir que apareça) --- */
+.checkbox-rpg {
+    position: absolute;
+    width: 32px;  /* Tamanho do quadrado */
+    height: 32px;
+    z-index: 999; /* O SEGREDO: Garante que fica em cima da imagem */
+    cursor: pointer;
+    
+    /* Remove o estilo padrão "tímido" do navegador */
+    appearance: none;
+    -webkit-appearance: none;
+    
+    /* Desenha nossa própria borda */
+    border: 3px solid #22222200; 
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.3); /* Fundo levemente branco pra destacar */
+    transition: 0.2s;
+}
+
+/* 1. Muda a CAIXA quando passa o mouse */
+.checkbox-rpg:hover {
+    background-color: rgba(255, 255, 255, 0); /* Fundo um pouco mais visível */
+    border-color: #00000000; /* Borda preta */
+}
+
+/* 2. Faz o "✔" aparecer no ::after quando passa o mouse */
+.checkbox-rpg:hover::after {
+    content: '✔';          /* O símbolo */
+    display: block;        /* Garante que apareça */
+    color: #888;           /* DICA: Use CINZA para mostrar que é só uma prévia (hover) */
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 28px;     /* Centraliza */
+}
+
+/* Quando estiver MARCADO */
+.checkbox-rpg:checked {
+    background-color: #00000000; /* Fica preto */
+    border-color: #00000000;
+}
+
+/* Desenha o "V" de checado */
+.checkbox-rpg:checked::after {
+    content: '✔';
+    display: block;
+    color: #000000; /* Cor do V (branco) */
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 28px; /* Centraliza verticalmente */
+}
+
+/* Remove as setas (spinners) de campos do tipo number */
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+
+
+
+
+/* --- HP e MP GRANDES (Principal) --- */
+.duplo-container {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    /* Centraliza visualmente */
+    transform: translate(-10px, -10px); 
+}
+
+.campo-duplo {
+    width: 100px;              /* Bem largo */
+    height: 100%;
+    background: transparent;
+    border: none;
+    text-align: center;
+    
+    /* AUMENTO DA FONTE AQUI: */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 900;         /* Negrito forte */
+    font-size: 65px !important; /* Letra GIGANTE */
+    color: #000;              /* Cor preta */
+    
+    outline: none;
+    padding: 0;
+    margin: 0;
+}
+
+.barra-divisoria {
+    font-size: 50px;
+    font-weight: 300;
+    color: #000;
+    margin: 0 5px;
+}
+
+/* --- HP e MP PEQUENOS (Extras) --- */
+.campo-extra {
+    position: absolute;
+    background: transparent;
+    border: none;
+    text-align: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    
+    /* Estilo para caber no coração pequeno */
+    font-size: 42px !important; 
+    font-weight: bold;
+    color: #000000;          /* Texto BRANCO para ler no fundo cinza */
+    text-shadow: 1px 1px 2px #00000000; /* Sombra para garantir leitura */
+    outline: none;
+}
+
+
+/* --- Estilo para os detalhes da Magia (Letra Menor) --- */
+.magia-pequena {
+    font-size: 25px !important;  /* Reduz para caber na linha */
+    font-weight: bold;
+    color: #000;
+    /* Remove a borda azul de seleção para ficar mais bonito */
+    outline: none; 
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="ficha-wrapper">
+        <img src="fundo1_clover.png" class="ficha-img" id="bg_pag1">
+
+        <input type="text" id="ficha_jogador" class="campo" style="top: 560px; left: 192px; width: 643px; height: 43px;" placeholder="Nome do Jogador">
+        <input type="text" id="ficha_nome" class="campo" style="top: 676px; left: 192px; width: 643px; height: 43px;" placeholder="Nome do Personagem">
+        <input type="text" id="ficha_raca" class="campo" style="top: 789px; left: 192px; width: 643px; height: 43px;" placeholder="Raça">
+        <input type="text" id="ficha_magia" class="campo" style="top: 901px; left: 192px; width: 643px; height: 43px;" placeholder="Magia">
+        <input type="text" id="ficha_afiliacao" class="campo" style="top: 1019px; left: 192px; width: 643px; height: 43px;" placeholder="Afiliação">
+        <input type="text" id="ficha_origem" class="campo" style="top: 1131px; left: 192px; width: 643px; height: 43px;" placeholder="Origem">
+
+        <input type="text" id="ficha_nivel" class="campo" style="top: 562px; left: 1655px; width: 643px; height: 43px;" placeholder="Nível">
+        <input type="text" id="ficha_alinhamento" class="campo" style="top: 701px; left: 1655px; width: 643px; height: 43px;" placeholder="Alinhamento">
+        <input type="text" id="ficha_patente" class="campo" style="top: 837px; left: 1655px; width: 643px; height: 43px;" placeholder="Patente">
+        <input type="text" id="ficha_reino" class="campo" style="top: 976px; left: 1655px; width: 643px; height: 43px;" placeholder="Reino">
+
+        <input type="text" id="ficha_idade" class="campo campo-num" style="top: 1131px; left: 1655px; width: 180px; height: 43px;" placeholder="Idade">
+        <input type="text" id="ficha_altura" class="campo campo-num" style="top: 1131px; left: 1888px; width: 178px; height: 43px;" placeholder="Alt">
+        <input type="text" id="ficha_peso" class="campo campo-num" style="top: 1131px; left: 2119px; width: 179px; height: 43px;" placeholder="Peso">
+    
+    
+
+<style>
+   /* --- CORREÇÃO FINAL DAS PERÍCIAS (LETRAS GRANDES E VISÍVEIS) --- */
+.mini {
+    font-size: 24px !important;   /* Letra grande e legível */
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    
+    /* O TRUQUE PARA NÃO CORTAR: */
+    height: 36px !important;      /* Aumentei a altura da caixa */
+    width: 45px !important;       /* Mais larga para caber 2 dígitos (ex: "12") */
+    line-height: 36px;            /* Centraliza o texto verticalmente */
+    transform: translateY(-2px);  /* Puxa a caixa para cima para compensar a altura nova */
+    
+    background-color: transparent; /* Fundo transparente para ver a linha */
+    border: none;                 /* Sem borda feia */
+    outline: none;
+    cursor: text;                 /* Mostra que pode clicar */
+}
+
+
+
+
+/* --- BLOQUEIA A SELEÇÃO AZUL (ESTILO APP) --- */
+
+.ficha-wrapper {
+    /* Impede que o usuário selecione o fundo como se fosse texto */
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+    user-select: none;         /* Padrão */
+}
+
+/* --- TRAVA A IMAGEM DE FUNDO --- */
+.ficha-img {
+    width: 100%; 
+    height: 100%; 
+    display: block; 
+    
+    /* O SEGREDO: Faz a imagem ser "fantasma" para o mouse */
+    pointer-events: none;      /* O clique "atravessa" a imagem, não dá pra arrastar */
+    user-select: none;         /* Não dá pra selecionar */
+    -webkit-user-drag: none;   /* Não dá pra arrastar o fantasma da imagem */
+}
+
+/* --- GARANTE QUE OS INPUTS AINDA FUNCIONEM --- */
+input, textarea {
+    /* Permite selecionar o texto DENTRO das caixas de digitar */
+    user-select: text !important;
+    pointer-events: auto !important;
+}
+
+</style>
+
+<input type="number" id="val_atletismo" class="campo centro mini" style="top: 1479px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_luta" class="campo centro mini" style="top: 1543px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_acrobacia" class="campo centro mini" style="top: 1796px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_ladinagem" class="campo centro mini" style="top: 1796px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_cavalgar" class="campo centro mini" style="top: 1868px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_pilotagem" class="campo centro mini" style="top: 1868px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_furtividade" class="campo centro mini" style="top: 1939px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_pontaria" class="campo centro mini" style="top: 1939px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_iniciativa" class="campo centro mini" style="top: 2011px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_reflexos" class="campo centro mini" style="top: 2011px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_fortitude" class="campo centro mini" style="top: 2151px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_conhecimento" class="campo centro mini" style="top: 2471px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_nobreza" class="campo centro mini" style="top: 2468px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_guerra" class="campo centro mini" style="top: 2533px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_investigacao" class="campo centro mini" style="top: 2599px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_misticismo" class="campo centro mini" style="top: 2668px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_adestramento" class="campo centro mini" style="top: 2813px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_religiao" class="campo centro mini" style="top: 2813px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_intuicao" class="campo centro mini" style="top: 2885px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_sobrevivencia" class="campo centro mini" style="top: 2885px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_oficio" class="campo centro mini" style="top: 2958px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_tratamento" class="campo centro mini" style="top: 2958px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_percepcao" class="campo centro mini" style="top: 3030px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_vontade" class="campo centro mini" style="top: 3030px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_atuacao" class="campo centro mini" style="top: 3162px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_jogatina" class="campo centro mini" style="top: 3161px; left: 1381px; width: 45px; height: 24px;" placeholder="0">
+
+<input type="number" id="val_diplomacia" class="campo centro mini" style="top: 3225px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_enganacao" class="campo centro mini" style="top: 3292px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+<input type="number" id="val_intimidacao" class="campo centro mini" style="top: 3363px; left: 847px; width: 45px; height: 24px;" placeholder="0">
+
+
+
+<input type="text" id="attr_forca_total" class="campo atributo" style="top: 1447px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_forca" class="campo atributo" style="top: 1545px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly> 
+<input type="text" id="attr_forca_base" class="campo atributo" style="top: 1545px; left: 223px; width: 65px; height: 56px;" placeholder="0"> 
+
+<input type="text" id="attr_destreza_total" class="campo atributo" style="top: 1787px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_destreza" class="campo atributo" style="top: 1885px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly>
+<input type="text" id="attr_destreza_base" class="campo atributo" style="top: 1885px; left: 223px; width: 65px; height: 56px;" placeholder="0">
+
+<input type="text" id="attr_vigor_total" class="campo atributo" style="top: 2127px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_vigor" class="campo atributo" style="top: 2225px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly>
+<input type="text" id="attr_vigor_base" class="campo atributo" style="top: 2225px; left: 223px; width: 65px; height: 56px;" placeholder="0">
+
+<input type="text" id="attr_intelecto_total" class="campo atributo" style="top: 2467px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_intelecto" class="campo atributo" style="top: 2565px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly>
+<input type="text" id="attr_intelecto_base" class="campo atributo" style="top: 2565px; left: 223px; width: 65px; height: 56px;" placeholder="0">
+
+<input type="text" id="attr_sabedoria_total" class="campo atributo" style="top: 2807px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_sabedoria" class="campo atributo" style="top: 2905px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly>
+<input type="text" id="attr_sabedoria_base" class="campo atributo" style="top: 2905px; left: 223px; width: 65px; height: 56px;" placeholder="0">
+
+<input type="text" id="attr_presenca_total" class="campo atributo" style="top: 3147px; left: 299px; width: 72px; height: 75px;" placeholder="0" readonly>
+<input type="text" id="mod_raca_presenca" class="campo atributo" style="top: 3245px; left: 381px; width: 65px; height: 56px;" placeholder="0" readonly>
+<input type="text" id="attr_presenca_base" class="campo atributo" style="top: 3245px; left: 223px; width: 65px; height: 56px;" placeholder="0">
+
+<div class="duplo-container" style="top: 1658px; left: 2000px; width: 220px; height: 100px;">
+    <input type="number" id="hp_atual" class="campo-duplo" placeholder="0">
+    <span class="barra-divisoria">/</span>
+    <input type="number" id="hp_total" class="campo-duplo" placeholder="0">
+</div>
+
+<input type="number" id="hp_extra" class="campo-extra" style="top: 1800px; left: 2270px; width: 100px; height: 50px;" placeholder="0">
+
+
+<div class="duplo-container" style="top: 2100px; left: 2005px; width: 220px; height: 100px;">
+    <input type="number" id="mp_atual" class="campo-duplo" placeholder="0">
+    <span class="barra-divisoria">/</span>
+    <input type="number" id="mp_total" class="campo-duplo" placeholder="0">
+</div>
+
+<input type="number" id="mp_extra" class="campo-extra" style="top: 2248px; left: 2270px; width: 100px; height: 50px;" placeholder="0">
+
+<input type="text" class="campo status-big" style="top: 2515px; left: 2038px; width: 130px; height: 70px;" placeholder="CA">
+<input type="text" class="campo centro extra-medium" style="top: 2691px; left: 2271px; width: 100px; height: 77px;" placeholder="+0">
+
+
+<input type="text" class="campo status-box" style="top: 2972px; left: 2163px; width: 227px; height: 146px;" placeholder="--">
+<input type="text" class="campo status-box" style="top: 2972px; left: 1824px; width: 227px; height: 147px;" placeholder="--">
+    
+
+
+
+//== Check Box ==//
+
+<input type="checkbox" id="chk_atletismo" class="checkbox-rpg" style="top: 1479px; left: 782px;">
+<input type="checkbox" id="chk_luta" class="checkbox-rpg" style="top: 1543px; left: 782px;">
+
+<input type="checkbox" id="chk_acrobacia" class="checkbox-rpg" style="top: 1796px; left: 782px;">
+<input type="checkbox" id="chk_ladinagem" class="checkbox-rpg" style="top: 1796px; left: 1314px;"> <input type="checkbox" id="chk_cavalgar" class="checkbox-rpg" style="top: 1868px; left: 782px;">
+<input type="checkbox" id="chk_pilotagem" class="checkbox-rpg" style="top: 1868px; left: 1314px;"> <input type="checkbox" id="chk_furtividade" class="checkbox-rpg" style="top: 1939px; left: 782px;">
+<input type="checkbox" id="chk_pontaria" class="checkbox-rpg" style="top: 1939px; left: 1314px;"> <input type="checkbox" id="chk_iniciativa" class="checkbox-rpg" style="top: 2011px; left: 782px;">
+<input type="checkbox" id="chk_reflexos" class="checkbox-rpg" style="top: 2011px; left: 1314px;"> <input type="checkbox" id="chk_fortitude" class="checkbox-rpg" style="top: 2151px; left: 782px;">
+
+<input type="checkbox" id="chk_conhecimento" class="checkbox-rpg" style="top: 2471px; left: 782px;">
+<input type="checkbox" id="chk_nobreza" class="checkbox-rpg" style="top: 2468px; left: 1314px;"> <input type="checkbox" id="chk_guerra" class="checkbox-rpg" style="top: 2533px; left: 782px;">
+<input type="checkbox" id="chk_investigacao" class="checkbox-rpg" style="top: 2599px; left: 782px;">
+<input type="checkbox" id="chk_misticismo" class="checkbox-rpg" style="top: 2668px; left: 782px;">
+
+<input type="checkbox" id="chk_adestramento" class="checkbox-rpg" style="top: 2813px; left: 782px;">
+<input type="checkbox" id="chk_religiao" class="checkbox-rpg" style="top: 2813px; left: 1314px;"> <input type="checkbox" id="chk_intuicao" class="checkbox-rpg" style="top: 2885px; left: 782px;">
+<input type="checkbox" id="chk_sobrevivencia" class="checkbox-rpg" style="top: 2885px; left: 1314px;"> <input type="checkbox" id="chk_oficio" class="checkbox-rpg" style="top: 2958px; left: 782px;">
+<input type="checkbox" id="chk_tratamento" class="checkbox-rpg" style="top: 2958px; left: 1314px;"> <input type="checkbox" id="chk_percepcao" class="checkbox-rpg" style="top: 3030px; left: 782px;">
+<input type="checkbox" id="chk_vontade" class="checkbox-rpg" style="top: 3030px; left: 1314px;"> <input type="checkbox" id="chk_atuacao" class="checkbox-rpg" style="top: 3162px; left: 782px;">
+<input type="checkbox" id="chk_jogatina" class="checkbox-rpg" style="top: 3161px; left: 1314px;"> <input type="checkbox" id="chk_diplomacia" class="checkbox-rpg" style="top: 3225px; left: 782px;">
+<input type="checkbox" id="chk_enganacao" class="checkbox-rpg" style="top: 3292px; left: 782px;">
+<input type="checkbox" id="chk_intimidacao" class="checkbox-rpg" style="top: 3363px; left: 782px;">
+
+    </div>
+
+    <div class="ficha-wrapper">
+    <img src="fundo2_clover.png" class="ficha-img" id="bg_pag2">
+
+    <input type="text" id="inv_cobre" class="campo centro" style="top: 631px; left: 241px; width: 418px; height: 69px;" placeholder="Cobre">
+    <input type="text" id="inv_prata" class="campo centro" style="top: 631px; left: 772px; width: 418px; height: 69px;" placeholder="Prata">
+    <input type="text" id="inv_ouro" class="campo centro" style="top: 631px; left: 1300px; width: 418px; height: 69px;" placeholder="Ouro">
+    <input type="number" id="inv_carga_atual" class="campo centro" style="top: 631px; left: 1962px; width: 73px; height: 69px; font-size: 28px;" placeholder="0" readonly>
+    <input type="number" id="inv_carga_max" class="campo centro" style="top: 631px; left: 2045px; width: 73px; height: 69px; font-size: 28px;" placeholder="Max">
+
+    <input type="text" id="atk_nome_1" class="campo" style="top: 905px; left: 194px; width: 630px; height: 39px;" placeholder="Arma">
+    <input type="text" id="atk_dano_1" class="campo centro" style="top: 905px; left: 842px; width: 237px; height: 39px;" placeholder="Dano">
+    <input type="text" id="atk_crit_1" class="campo centro" style="top: 905px; left: 1096px; width: 312px; height: 39px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_1" class="campo centro" style="top: 905px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_1" class="campo centro" style="top: 905px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_1" class="campo centro peso-item" style="top: 905px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_2" class="campo" style="top: 959px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_2" class="campo centro" style="top: 959px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_2" class="campo centro" style="top: 959px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_2" class="campo centro" style="top: 959px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_2" class="campo centro" style="top: 959px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_2" class="campo centro peso-item" style="top: 959px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_3" class="campo" style="top: 1013px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_3" class="campo centro" style="top: 1013px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_3" class="campo centro" style="top: 1012px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_3" class="campo centro" style="top: 1012px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_3" class="campo centro" style="top: 1012px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_3" class="campo centro peso-item" style="top: 1012px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_4" class="campo" style="top: 1065px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_4" class="campo centro" style="top: 1065px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_4" class="campo centro" style="top: 1065px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_4" class="campo centro" style="top: 1066px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_4" class="campo centro" style="top: 1066px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_4" class="campo centro peso-item" style="top: 1066px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_5" class="campo" style="top: 1119px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_5" class="campo centro" style="top: 1119px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_5" class="campo centro" style="top: 1119px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_5" class="campo centro" style="top: 1119px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_5" class="campo centro" style="top: 1119px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_5" class="campo centro peso-item" style="top: 1119px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_6" class="campo" style="top: 1173px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_6" class="campo centro" style="top: 1173px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_6" class="campo centro" style="top: 1173px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_6" class="campo centro" style="top: 1173px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_6" class="campo centro" style="top: 1173px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_6" class="campo centro peso-item" style="top: 1173px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_7" class="campo" style="top: 1227px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_7" class="campo centro" style="top: 1227px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_7" class="campo centro" style="top: 1227px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_7" class="campo centro" style="top: 1226px; left: 1425px; width: 316px; height: 39px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_7" class="campo centro" style="top: 1226px; left: 1757px; width: 260px; height: 39px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_7" class="campo centro peso-item" style="top: 1226px; left: 2031px; width: 267px; height: 39px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_8" class="campo" style="top: 1281px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_8" class="campo centro" style="top: 1281px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_8" class="campo centro" style="top: 1281px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_8" class="campo centro" style="top: 1280px; left: 1425px; width: 316px; height: 39px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_8" class="campo centro" style="top: 1280px; left: 1757px; width: 260px; height: 39px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_8" class="campo centro peso-item" style="top: 1280px; left: 2031px; width: 267px; height: 39px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_9" class="campo" style="top: 1334px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_9" class="campo centro" style="top: 1334px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_9" class="campo centro" style="top: 1334px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_9" class="campo centro" style="top: 1334px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_9" class="campo centro" style="top: 1334px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_9" class="campo centro peso-item" style="top: 1334px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="atk_nome_10" class="campo" style="top: 1388px; left: 194px; width: 629px; height: 38px;" placeholder="Arma">
+    <input type="text" id="atk_dano_10" class="campo centro" style="top: 1388px; left: 842px; width: 237px; height: 38px;" placeholder="Dano">
+    <input type="text" id="atk_crit_10" class="campo centro" style="top: 1388px; left: 1096px; width: 312px; height: 38px;" placeholder="Crítico">
+    <input type="text" id="atk_alc_10" class="campo centro" style="top: 1388px; left: 1425px; width: 316px; height: 38px;" placeholder="Alcance">
+    <input type="text" id="atk_tipo_10" class="campo centro" style="top: 1388px; left: 1757px; width: 260px; height: 38px;" placeholder="Tipo">
+    <input type="text" id="atk_esp_10" class="campo centro peso-item" style="top: 1388px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+
+    <input type="text" id="esc_nome_1" class="campo" style="top: 1629px; left: 189px; width: 860px; height: 38px;" placeholder="Protetor">
+    <input type="text" id="esc_def_1" class="campo centro" style="top: 1629px; left: 1065px; width: 384px; height: 38px;" placeholder="Defesa">
+    <input type="text" id="esc_pen_1" class="campo centro" style="top: 1629px; left: 1466px; width: 553px; height: 38px;" placeholder="Penalidade">
+    <input type="text" id="esc_esp_1" class="campo centro peso-item" style="top: 1629px; left: 2032px; width: 265px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="esc_nome_2" class="campo" style="top: 1683px; left: 189px; width: 860px; height: 38px;" placeholder="Protetor">
+    <input type="text" id="esc_def_2" class="campo centro" style="top: 1683px; left: 1065px; width: 384px; height: 38px;" placeholder="Defesa">
+    <input type="text" id="esc_pen_2" class="campo centro" style="top: 1683px; left: 1466px; width: 553px; height: 38px;" placeholder="Penalidade">
+    <input type="text" id="esc_esp_2" class="campo centro peso-item" style="top: 1683px; left: 2032px; width: 265px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="esc_nome_3" class="campo" style="top: 1736px; left: 189px; width: 860px; height: 38px;" placeholder="Protetor">
+    <input type="text" id="esc_def_3" class="campo centro" style="top: 1736px; left: 1065px; width: 384px; height: 38px;" placeholder="Defesa">
+    <input type="text" id="esc_pen_3" class="campo centro" style="top: 1736px; left: 1466px; width: 553px; height: 38px;" placeholder="Penalidade">
+    <input type="text" id="esc_esp_3" class="campo centro peso-item" style="top: 1736px; left: 2032px; width: 265px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="esc_nome_4" class="campo" style="top: 1790px; left: 189px; width: 860px; height: 38px;" placeholder="Protetor">
+    <input type="text" id="esc_def_4" class="campo centro" style="top: 1790px; left: 1065px; width: 384px; height: 38px;" placeholder="Defesa">
+    <input type="text" id="esc_pen_4" class="campo centro" style="top: 1790px; left: 1466px; width: 553px; height: 38px;" placeholder="Penalidade">
+    <input type="text" id="esc_esp_4" class="campo centro peso-item" style="top: 1790px; left: 2032px; width: 265px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="esc_nome_5" class="campo" style="top: 1843px; left: 189px; width: 860px; height: 38px;" placeholder="Protetor">
+    <input type="text" id="esc_def_5" class="campo centro" style="top: 1843px; left: 1065px; width: 384px; height: 38px;" placeholder="Defesa">
+    <input type="text" id="esc_pen_5" class="campo centro" style="top: 1843px; left: 1466px; width: 553px; height: 38px;" placeholder="Penalidade">
+    <input type="text" id="esc_esp_5" class="campo centro peso-item" style="top: 1843px; left: 2032px; width: 265px; height: 38px;" placeholder="Espaço">
+
+
+    <input type="text" id="item_nome_1" class="campo" style="top: 2084px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_1" class="campo" style="top: 2084px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_1" class="campo centro" style="top: 2084px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_1" class="campo centro peso-item" style="top: 2084px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_2" class="campo" style="top: 2138px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_2" class="campo" style="top: 2138px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_2" class="campo centro" style="top: 2138px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_2" class="campo centro peso-item" style="top: 2138px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_3" class="campo" style="top: 2191px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_3" class="campo" style="top: 2191px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_3" class="campo centro" style="top: 2191px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_3" class="campo centro peso-item" style="top: 2191px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_4" class="campo" style="top: 2245px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_4" class="campo" style="top: 2245px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_4" class="campo centro" style="top: 2245px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_4" class="campo centro peso-item" style="top: 2245px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_5" class="campo" style="top: 2298px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_5" class="campo" style="top: 2298px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_5" class="campo centro" style="top: 2298px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_5" class="campo centro peso-item" style="top: 2298px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_6" class="campo" style="top: 2352px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_6" class="campo" style="top: 2352px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_6" class="campo centro" style="top: 2352px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_6" class="campo centro peso-item" style="top: 2352px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_7" class="campo" style="top: 2405px; left: 189px; width: 592px; height: 39px;" placeholder="Item">
+    <input type="text" id="item_desc_7" class="campo" style="top: 2405px; left: 801px; width: 908px; height: 39px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_7" class="campo centro" style="top: 2405px; left: 1722px; width: 295px; height: 39px;" placeholder="Qtd">
+    <input type="text" id="item_esp_7" class="campo centro peso-item" style="top: 2405px; left: 2031px; width: 267px; height: 39px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_8" class="campo" style="top: 2459px; left: 189px; width: 592px; height: 39px;" placeholder="Item">
+    <input type="text" id="item_desc_8" class="campo" style="top: 2459px; left: 801px; width: 908px; height: 39px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_8" class="campo centro" style="top: 2459px; left: 1722px; width: 295px; height: 39px;" placeholder="Qtd">
+    <input type="text" id="item_esp_8" class="campo centro peso-item" style="top: 2459px; left: 2031px; width: 267px; height: 39px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_9" class="campo" style="top: 2513px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_9" class="campo" style="top: 2513px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_9" class="campo centro" style="top: 2513px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_9" class="campo centro peso-item" style="top: 2513px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_10" class="campo" style="top: 2567px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_10" class="campo" style="top: 2567px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_10" class="campo centro" style="top: 2567px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_10" class="campo centro peso-item" style="top: 2567px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_11" class="campo" style="top: 2619px; left: 189px; width: 592px; height: 39px;" placeholder="Item">
+    <input type="text" id="item_desc_11" class="campo" style="top: 2619px; left: 801px; width: 908px; height: 39px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_11" class="campo centro" style="top: 2619px; left: 1722px; width: 295px; height: 39px;" placeholder="Qtd">
+    <input type="text" id="item_esp_11" class="campo centro peso-item" style="top: 2619px; left: 2031px; width: 267px; height: 39px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_12" class="campo" style="top: 2673px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_12" class="campo" style="top: 2673px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_12" class="campo centro" style="top: 2673px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_12" class="campo centro peso-item" style="top: 2673px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <input type="text" id="item_nome_13" class="campo" style="top: 2727px; left: 189px; width: 592px; height: 38px;" placeholder="Item">
+    <input type="text" id="item_desc_13" class="campo" style="top: 2727px; left: 801px; width: 908px; height: 38px;" placeholder="Descrição">
+    <input type="text" id="item_qtd_13" class="campo centro" style="top: 2727px; left: 1722px; width: 295px; height: 38px;" placeholder="Qtd">
+    <input type="text" id="item_esp_13" class="campo centro peso-item" style="top: 2727px; left: 2031px; width: 267px; height: 38px;" placeholder="Espaço">
+
+    <textarea id="notas_aventura" class="campo" style="top: 2919px; left: 194px; width: 2098px; height: 503px; resize: none; border: none; background: transparent; padding: 20px;" placeholder="Anotações da jornada..."></textarea>
+</div>
+
+    <div class="ficha-wrapper">
+    <img src="fundo3_clover.png" class="ficha-img" id="bg_pag3">
+
+    <input type="text" id="mag_trevos" class="campo centro" style="top: 518px; left: 559px; width: 138px; height: 48px;" placeholder="0">
+    <input type="text" id="mag_aptidao" class="campo  centro" style="top: 518px; left: 1782px; width: 138px; height: 48px;" placeholder="Aptidão">
+    <input type="text" id="mag_tipo" class="campo centro" style="top: 565px; left: 968px; width: 552px; height: 72px;" placeholder="Tipo de Magia">
+    
+    <input type="text" id="mag_pp_total" class="campo centro" style="top: 914px; left: 421px; width: 77px; height: 61px;" placeholder="PP">
+
+
+    <input type="text" id="m1_cd" class="campo centro" style="top: 1078px; left: 1115px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m1_desc" class="campo magia-pequena" style="top: 1110px; left: 644px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+    
+    <input type="text" id="m1_exec" class="campo centro magia-pequena" style="top: 1123px; left: 348px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m1_alc" class="campo centro magia-pequena" style="top: 1204px; left: 348px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m1_alvo" class="campo centro magia-pequena" style="top: 1282px; left: 348px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m1_area" class="campo centro magia-pequena" style="top: 1359px; left: 348px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m1_dur" class="campo centro magia-pequena" style="top: 1440px; left: 348px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m1_custo" class="campo centro magia-pequena" style="top: 1518px; left: 348px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m1_teste" class="campo centro magia-pequena" style="top: 1618px; left: 348px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m1_pp" class="campo pp-magia centro" style="top: 1679px; left: 1153px; width: 56px; height: 48px;" placeholder="PP">
+
+
+    <input type="text" id="m2_cd" class="campo centro" style="top: 1078px; left: 2067px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m2_desc" class="campo magia-pequena" style="top: 1110px; left: 1596px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+    
+    <input type="text" id="m2_exec" class="campo centro magia-pequena" style="top: 1123px; left: 1300px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m2_alc" class="campo centro magia-pequena" style="top: 1204px; left: 1300px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m2_alvo" class="campo centro magia-pequena" style="top: 1282px; left: 1300px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m2_area" class="campo centro magia-pequena" style="top: 1359px; left: 1300px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m2_dur" class="campo centro magia-pequena" style="top: 1440px; left: 1300px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m2_custo" class="campo centro magia-pequena" style="top: 1518px; left: 1300px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m2_teste" class="campo centro magia-pequena" style="top: 1618px; left: 1300px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m2_pp" class="campo pp-magia centro" style="top: 1679px; left: 2105px; width: 56px; height: 48px;" placeholder="PP">
+
+
+    <input type="text" id="m3_cd" class="campo centro" style="top: 1834px; left: 1115px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m3_desc" class="campo magia-pequena" style="top: 1866px; left: 644px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+
+    <input type="text" id="m3_exec" class="campo centro magia-pequena" style="top: 1879px; left: 348px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m3_alc" class="campo centro magia-pequena" style="top: 1960px; left: 348px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m3_alvo" class="campo centro magia-pequena" style="top: 2038px; left: 348px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m3_area" class="campo centro magia-pequena" style="top: 2115px; left: 348px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m3_dur" class="campo centro magia-pequena" style="top: 2196px; left: 348px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m3_custo" class="campo centro magia-pequena" style="top: 2274px; left: 348px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m3_teste" class="campo centro magia-pequena" style="top: 2374px; left: 348px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m3_pp" class="campo pp-magia centro" style="top: 2435px; left: 1153px; width: 56px; height: 48px;" placeholder="PP">
+
+
+    <input type="text" id="m4_cd" class="campo centro" style="top: 1834px; left: 2067px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m4_desc" class="campo magia-pequena" style="top: 1866px; left: 1596px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+
+    <input type="text" id="m4_exec" class="campo centro magia-pequena" style="top: 1879px; left: 1300px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m4_alc" class="campo centro magia-pequena" style="top: 1960px; left: 1300px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m4_alvo" class="campo centro magia-pequena" style="top: 2038px; left: 1300px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m4_area" class="campo centro magia-pequena" style="top: 2115px; left: 1300px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m4_dur" class="campo centro magia-pequena" style="top: 2196px; left: 1300px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m4_custo" class="campo centro magia-pequena" style="top: 2274px; left: 1300px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m4_teste" class="campo centro magia-pequena" style="top: 2374px; left: 1300px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m4_pp" class="campo pp-magia centro" style="top: 2435px; left: 2105px; width: 56px; height: 48px;" placeholder="PP">
+
+
+    <input type="text" id="m5_cd" class="campo centro" style="top: 2594px; left: 1115px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m5_desc" class="campo magia-pequena" style="top: 2626px; left: 644px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+
+    <input type="text" id="m5_exec" class="campo centro magia-pequena" style="top: 2639px; left: 348px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m5_alc" class="campo centro magia-pequena" style="top: 2720px; left: 348px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m5_alvo" class="campo centro magia-pequena" style="top: 2798px; left: 348px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m5_area" class="campo centro magia-pequena" style="top: 2875px; left: 348px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m5_dur" class="campo centro magia-pequena" style="top: 2956px; left: 348px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m5_custo" class="campo centro magia-pequena" style="top: 3034px; left: 348px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m5_teste" class="campo centro magia-pequena" style="top: 3134px; left: 348px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m5_pp" class="campo pp-magia centro" style="top: 3195px; left: 1153px; width: 56px; height: 48px;" placeholder="PP">
+
+
+    <input type="text" id="m6_cd" class="campo centro" style="top: 2594px; left: 2067px; width: 60px; height: 56px;" placeholder="CD">
+    <textarea id="m6_desc" class="campo magia-pequena" style="top: 2626px; left: 1596px; width: 454px; height: 596px; resize: none; background: transparent; border: none; padding: 10px;" placeholder="Descrição da Magia..."></textarea>
+
+    <input type="text" id="m6_exec" class="campo centro magia-pequena" style="top: 2639px; left: 1300px; width: 226px; height: 40px;" placeholder="Execução">
+    <input type="text" id="m6_alc" class="campo centro magia-pequena" style="top: 2720px; left: 1300px; width: 226px; height: 40px;" placeholder="Alcance">
+    <input type="text" id="m6_alvo" class="campo centro magia-pequena" style="top: 2798px; left: 1300px; width: 226px; height: 40px;" placeholder="Alvo">
+    <input type="text" id="m6_area" class="campo centro magia-pequena" style="top: 2875px; left: 1300px; width: 226px; height: 40px;" placeholder="Área">
+    <input type="text" id="m6_dur" class="campo centro magia-pequena" style="top: 2956px; left: 1300px; width: 226px; height: 40px;" placeholder="Duração">
+    <input type="text" id="m6_custo" class="campo centro magia-pequena" style="top: 3034px; left: 1300px; width: 226px; height: 40px;" placeholder="Custo PM">
+    <input type="text" id="m6_teste" class="campo centro magia-pequena" style="top: 3134px; left: 1300px; width: 226px; height: 25px;" placeholder="Resistência">
+    
+    <input type="text" id="m6_pp" class="campo pp-magia centro" style="top: 3195px; left: 2105px; width: 56px; height: 48px;" placeholder="PP">
+</div>
+
+    <script>
+window.onload = function() {
+    
+    // === 0. CARREGAR DADOS SALVOS (Mantém o que você já tinha) ===
+    const mapaDados = {
+        'ficha_jogador': 'mg_jogador',
+        'ficha_nome': 'mg_nome',
+        'ficha_raca': 'mg_raca',
+        'ficha_magia': 'mg_magia',
+        'ficha_trevos': 'mg_trevos',
+        'ficha_afiliacao': 'mg_afiliacao',
+        'ficha_origem': 'mg_origem',
+        'ficha_nivel': 'mg_nivel',
+        'ficha_patente': 'mg_patente',
+        'ficha_reino': 'mg_reino',
+        'ficha_alinhamento': 'mg_alinhamento',
+        'ficha_idade': 'mg_idade',
+        'ficha_altura': 'mg_altura',
+        'ficha_peso': 'mg_peso',
+        'ficha_fundo': 'mg_fundo',
+
+        'mag_tipo': 'mg_magia',      // Carrega o nome da magia no topo da pág 3
+        'mag_trevos': 'mg_trevos',   // Carrega o número de trevos
+        'mag_aptidao': 'mg_aptidao', // Carrega a regra (+1 CD, etc)
+
+        // Atributos Base
+        'attr_forca_base': 'mg_forca_base', 'attr_destreza_base': 'mg_destreza_base',
+        'attr_vigor_base': 'mg_vigor_base', 'attr_intelecto_base': 'mg_intelecto_base',
+        'attr_sabedoria_base': 'mg_sabedoria_base', 'attr_presenca_base': 'mg_presenca_base',
+        // Mods Raciais (Importante salvar para o Humano)
+        'mod_raca_forca': 'mg_mod_forca', 'mod_raca_destreza': 'mg_mod_destreza',
+        'mod_raca_vigor': 'mg_mod_vigor', 'mod_raca_intelecto': 'mg_mod_intelecto',
+        'mod_raca_sabedoria': 'mg_mod_sabedoria', 'mod_raca_presenca': 'mg_mod_presenca'
+    };
+
+    for (let [idInput, chaveMemoria] of Object.entries(mapaDados)) {
+        let valor = localStorage.getItem(chaveMemoria);
+        let el = document.getElementById(idInput);
+        if (valor && el) el.value = valor;
+    }
+
+
+// Verifica se o Reino já foi escolhido na memória
+    let reinoSalvo = localStorage.getItem('mg_reino');
+
+    if (!reinoSalvo) {
+        // === QUIZ INICIAL (Aparece se for a primeira vez) ===
+        // Pequeno atraso para garantir que a página carregou visualmente antes do prompt
+        setTimeout(() => {
+            alert("Bem-vindo ao Grimório! Vamos configurar sua ficha.");
+
+            let escolhaReino = prompt("De qual Reino é o seu Grimório?\n\n1 - Clover (Trevo) ♣️\n2 - Diamond (Diamante) ♦️\n3 - Heart (Coração) ♥️\n4 - Spade (Espada) ♠️\n\nDigite o número:");
+
+            let reino = "Clover"; 
+            if (escolhaReino == "2") reino = "Diamond";
+            else if (escolhaReino == "3") reino = "Heart";
+            else if (escolhaReino == "4") reino = "Spade";
+            
+            localStorage.setItem('mg_reino', reino);
+            aplicarReino(reino);
+
+            let nome = prompt("Qual o nome do seu personagem?");
+            if (nome) {
+                document.getElementById('ficha_nome').value = nome;
+                localStorage.setItem('mg_ficha_nome', nome); // Usa a chave correta do seu mapa
+            }
+
+            let nivel = prompt("Qual o nível inicial?");
+            if (nivel) {
+                document.getElementById('ficha_nivel').value = nivel;
+                localStorage.setItem('mg_ficha_nivel', nivel);
+            }
+
+            alert("Ficha criada! Agora preencha os atributos.");
+            // Recarrega para aplicar tudo e limpar os prompts da tela
+           
+        }, 100);
+    } else {
+        // Se já tem reino salvo, apenas aplica o visual
+        aplicarReino(reinoSalvo);
+    }
+
+
+    // Salvar ao digitar (Para não perder dados)
+    document.querySelectorAll('input, textarea').forEach(input => {
+        input.addEventListener('input', function() {
+            if(this.id && mapaDados[this.id]) {
+                localStorage.setItem(mapaDados[this.id], this.value);
+            }
+        });
+    });
+
+
+    // === 1. MAPAS E VARIÁVEIS GLOBAIS ===
+    
+    const inputRaca = document.getElementById('ficha_raca');
+    const inputIdade = document.getElementById('ficha_idade');
+    const inputNivel = document.getElementById('ficha_nivel');
+    
+    const listaAtributos = ['forca', 'destreza', 'vigor', 'intelecto', 'sabedoria', 'presenca'];
+    const inputsAttr = {};
+    
+    // Mapeamento dos Atributos
+    listaAtributos.forEach(attr => {
+        inputsAttr[attr] = {
+            total: document.getElementById(`attr_${attr}_total`),
+            mod: document.getElementById(`mod_raca_${attr}`),
+            base: document.getElementById(`attr_${attr}_base`)
+        };
+    });
+
+    // Mapeamento das Perícias (Perícia -> Atributo)
+    const mapaPericias = {
+        'atletismo': 'forca', 'luta': 'forca',
+        'acrobacia': 'destreza', 'ladinagem': 'destreza', 'cavalgar': 'destreza',
+        'pilotagem': 'destreza', 'furtividade': 'destreza', 'pontaria': 'destreza',
+        'iniciativa': 'destreza', 'reflexos': 'destreza',
+        'fortitude': 'vigor',
+        'conhecimento': 'intelecto', 'nobreza': 'intelecto', 'guerra': 'intelecto',
+        'investigacao': 'intelecto', 'misticismo': 'intelecto',
+        'adestramento': 'sabedoria', 'religiao': 'sabedoria', 'intuicao': 'sabedoria',
+        'sobrevivencia': 'sabedoria', 'oficio': 'sabedoria', 'tratamento': 'sabedoria',
+        'percepcao': 'sabedoria', 'vontade': 'sabedoria',
+        'atuacao': 'presenca', 'jogatina': 'presenca', 'diplomacia': 'presenca',
+        'enganacao': 'presenca', 'intimidacao': 'presenca'
+    };
+
+    // Carregar Bônus Manuais das Perícias (Se existirem)
+    let bonusManuais = JSON.parse(localStorage.getItem('mg_bonus_manuais')) || {};
+
+
+    // === 2. FUNÇÕES DO SISTEMA ===
+
+    // A. Calcular Bônus de Idade
+    function getBonusIdade() {
+        let idade = parseInt(inputIdade.value) || 0;
+        let raca = inputRaca.value.toLowerCase();
+        let multiplicador = 1;
+        
+        if (raca.includes('elf')) multiplicador = 5;
+        else if (raca.includes('anã') || raca.includes('anao') || raca.includes('gigante')) multiplicador = 2;
+
+        let patamarMaduro = 45 * multiplicador;
+        let patamarVelho = 70 * multiplicador;
+
+        if (idade >= patamarVelho) return { forca: -3, destreza: -3, vigor: -3, intelecto: 2, sabedoria: 2, presenca: 2 };
+        else if (idade >= patamarMaduro) return { forca: -1, destreza: -1, vigor: -1, intelecto: 1, sabedoria: 1, presenca: 1 };
+        
+        return { forca: 0, destreza: 0, vigor: 0, intelecto: 0, sabedoria: 0, presenca: 0 };
+    }
+
+    // B. Calcular Valor Automático da Perícia (Regra + Raça)
+    function getValorAutoPericia(pericia, atributoNome) {
+        // 1. Cálculos de Nível e Atributo (Padrão)
+        let nivel = parseInt(inputNivel.value) || 1;
+        let metadeNivel = Math.floor(nivel / 2);
+
+        let bonusTreino = 2;
+        if (nivel >= 15) bonusTreino = 6;
+        else if (nivel >= 7) bonusTreino = 4;
+
+        let campoAttrTotal = document.getElementById('attr_' + atributoNome + '_total');
+        let valAtributo = parseInt(campoAttrTotal.value) || 0;
+
+        let checkbox = document.getElementById('chk_' + pericia);
+        let estaTreinado = checkbox ? checkbox.checked : false;
+
+        // 2. === BÔNUS RACIAIS (NOVO) ===
+        let raca = inputRaca.value.toLowerCase();
+        let bonusRacial = 0;
+
+        // Regra: Bruxa (+2 Fortitude, +2 Misticismo)
+        if (raca.includes('brux')) {
+            if (pericia === 'fortitude' || pericia === 'misticismo') {
+                bonusRacial = 2;
+            }
+        }
+        // Regra: Elfo (+2 Misticismo, +2 Percepção)
+        else if (raca.includes('elf')) {
+            if (pericia === 'misticismo' || pericia === 'percepcao') {
+                bonusRacial = 2;
+            }
+        }
+        // Regra: Meio-Gigante (+2 Intimidação)
+        else if (raca.includes('gigante')) {
+            if (pericia === 'intimidacao') {
+                bonusRacial = 2;
+            }
+        }
+
+        // FÓRMULA FINAL: Soma tudo (inclusive o bônus racial)
+        return metadeNivel + valAtributo + (estaTreinado ? bonusTreino : 0) + bonusRacial;
+    }
+
+    // C. Atualizar Perícias na Tela
+    function atualizarPericias() {
+        for (let pericia in mapaPericias) {
+            let atributoNome = mapaPericias[pericia];
+            let valorAuto = getValorAutoPericia(pericia, atributoNome);
+            let bonusExtra = bonusManuais[pericia] || 0; // Soma o ajuste manual
+            
+            let total = valorAuto + bonusExtra;
+            
+            let campoValor = document.getElementById('val_' + pericia);
+            if (campoValor && document.activeElement !== campoValor) {
+                campoValor.value = total;
+            }
+        }
+    }
+
+    // D. Calcular Totais dos Atributos (O Cérebro Central)
+    function calcularTotais() {
+        let bonusIdade = getBonusIdade();
+
+        listaAtributos.forEach(attr => {
+            let vBase = parseInt(inputsAttr[attr].base.value) || 0;
+            let vModRaca = parseInt(inputsAttr[attr].mod.value) || 0;
+            let vModIdade = bonusIdade[attr] || 0; 
+
+            // Soma: Base + Raça + Idade
+            inputsAttr[attr].total.value = vBase + vModRaca + vModIdade;
+        });
+
+        // IMPORTANTE: Sempre que atualizar atributos, atualiza as perícias!
+        atualizarPericias();
+        calcularHPeMP();
+    }
+
+
+    // === 3. EVENT LISTENERS (Ouvintes) ===
+
+    // Listener 1: Mudança Manual na Perícia (Salvar Bônus)
+    for (let pericia in mapaPericias) {
+        let campoValor = document.getElementById('val_' + pericia);
+        if (campoValor) {
+            campoValor.addEventListener('change', function() {
+                let valorDigitado = parseInt(this.value) || 0;
+                let atributoNome = mapaPericias[pericia];
+                let valorAuto = getValorAutoPericia(pericia, atributoNome);
+                
+                // Salva a diferença (Bônus Manual)
+                bonusManuais[pericia] = valorDigitado - valorAuto;
+                localStorage.setItem('mg_bonus_manuais', JSON.stringify(bonusManuais));
+            });
+        }
+        
+        // Listener Checkboxes
+        let chk = document.getElementById('chk_' + pericia);
+        if (chk) {
+            // Carregar estado salvo
+            if(localStorage.getItem('mg_chk_' + pericia) === 'true') chk.checked = true;
+            
+            chk.addEventListener('change', () => {
+                localStorage.setItem('mg_chk_' + pericia, chk.checked);
+                atualizarPericias();
+            });
+        }
+    }
+
+    // Listener 2: Mudança de Nível ou Idade
+    inputNivel.addEventListener('input', calcularTotais); // Nível muda perícia
+    inputIdade.addEventListener('input', calcularTotais); // Idade muda atributo
+
+    // Listener 3: Mudança na Base do Atributo
+    listaAtributos.forEach(attr => {
+        inputsAttr[attr].base.addEventListener('input', calcularTotais);
+        // Listener especial para Humano (verificar restrição de 3)
+        inputsAttr[attr].mod.addEventListener('input', () => {
+            verificarHumano();
+            calcularTotais();
+        });
+    });
+
+    // Listener 4: Mudança de Raça
+    inputRaca.addEventListener('input', function() {
+        let raca = this.value.toLowerCase().trim();
+        limparMods(); 
+
+        if (raca.includes('anã') || raca.includes('anao')) { 
+            inputsAttr.vigor.mod.value = "+2"; inputsAttr.intelecto.mod.value = "+1"; inputsAttr.destreza.mod.value = "-1";
+        } else if (raca.includes('brux')) { 
+            inputsAttr.sabedoria.mod.value = "+2"; inputsAttr.destreza.mod.value = "+1"; inputsAttr.forca.mod.value = "-1";
+        } else if (raca.includes('elf')) { 
+            inputsAttr.intelecto.mod.value = "+2"; inputsAttr.destreza.mod.value = "+1"; inputsAttr.vigor.mod.value = "-1";
+        } else if (raca.includes('gigante')) { 
+            inputsAttr.forca.mod.value = "+2"; inputsAttr.vigor.mod.value = "+1"; inputsAttr.intelecto.mod.value = "-1";
+        } else if (raca.includes('human')) {
+            alert("✨ HUMANO: Escolha 3 atributos para receber +1.");
+            listaAtributos.forEach(attr => {
+                inputsAttr[attr].mod.readOnly = false; 
+                inputsAttr[attr].mod.placeholder = "?";
+                inputsAttr[attr].mod.style.backgroundColor = "rgba(255, 255, 0, 0.1)"; 
+            });
+        }
+        calcularTotais();
+    });
+
+    // Funções Auxiliares de Raça
+    function limparMods() {
+        listaAtributos.forEach(attr => {
+            inputsAttr[attr].mod.value = ""; 
+            inputsAttr[attr].mod.readOnly = true; 
+            inputsAttr[attr].mod.placeholder = "0"; 
+            inputsAttr[attr].mod.style.backgroundColor = "transparent";
+        });
+    }
+
+    function verificarHumano() {
+        let racaAtual = inputRaca.value.toLowerCase();
+        if (!racaAtual.includes('human')) return;
+        let contagem = 0;
+        listaAtributos.forEach(attr => { if (inputsAttr[attr].mod.value.trim() !== "") contagem++; });
+        if (contagem > 3) {
+            alert("✋ Regra: Humanos só podem adicionar bônus em 3 atributos!");
+            event.target.value = ""; 
+        }
+    }
+
+    // Roda uma vez ao iniciar para preencher tudo
+    setTimeout(calcularTotais, 500); 
+};
+
+
+// Objeto para guardar bônus extras de HP e MP (salva no navegador)
+let ajustesStatus = JSON.parse(localStorage.getItem('mg_ajustes_status')) || { hp: 0, mp: 0 };
+
+function calcularHPeMP() {
+        let raca = document.getElementById('ficha_raca').value.toLowerCase();
+        let nivel = parseInt(document.getElementById('ficha_nivel').value) || 0;
+        let vigor = parseInt(document.getElementById('attr_vigor_total').value) || 0;
+
+        let campoHP_Total = document.getElementById('hp_total');
+        let campoHP_Atual = document.getElementById('hp_atual');
+        let campoMP_Total = document.getElementById('mp_total');
+        let campoMP_Atual = document.getElementById('mp_atual');
+
+        // Se não tiver raça/nível, limpa e sai
+        if (raca === "" || nivel === 0) {
+            campoHP_Total.value = ""; campoHP_Atual.value = "";
+            campoMP_Total.value = ""; campoMP_Atual.value = "";
+            return;
+        }
+
+        // --- 1. GUARDAR O ESTADO ATUAL (Antes de recalcular) ---
+        // Verificamos se a vida/mana estava cheia antes da mudança
+        let hpEraCheio = (parseInt(campoHP_Atual.value) === parseInt(campoHP_Total.value));
+        let mpEraCheio = (parseInt(campoMP_Atual.value) === parseInt(campoMP_Total.value));
+        
+        // Se os campos estavam vazios (início), consideramos "cheios" para preencher a primeira vez
+        if (campoHP_Atual.value === "") hpEraCheio = true;
+        if (campoMP_Atual.value === "") mpEraCheio = true;
+
+
+        // --- 2. CÁLCULO DAS REGRAS (Matemática Padrão) ---
+        let hpBase = 0; let hpPorNivel = 0; let mpPorNivel = 0;
+        let bonusHP = 0; let bonusMP = 0;
+
+        if (raca.includes('anã') || raca.includes('anao')) {
+            hpBase = 20; hpPorNivel = 5; mpPorNivel = 4;
+            bonusHP = 3 + (nivel - 1);
+        } else if (raca.includes('brux')) {
+            hpBase = 8; hpPorNivel = 2; mpPorNivel = 6;
+        } else if (raca.includes('elf')) {
+            hpBase = 8; hpPorNivel = 2; mpPorNivel = 6;
+            bonusMP = nivel;
+        } else if (raca.includes('human')) {
+            hpBase = 16; hpPorNivel = 4; mpPorNivel = 4;
+        } else if (raca.includes('gigante')) {
+            hpBase = 24; hpPorNivel = 6; mpPorNivel = 3;
+        }
+
+        let hpAuto = (hpBase + vigor) + ((nivel - 1) * (hpPorNivel + vigor)) + bonusHP;
+        let mpAuto = (nivel * mpPorNivel) + bonusMP;
+
+        // Recupera ajustes manuais salvos
+        let ajustes = JSON.parse(localStorage.getItem('mg_ajustes_status')) || { hp: 0, mp: 0 };
+        
+        let hpFinal = hpAuto + (ajustes.hp || 0);
+        let mpFinal = mpAuto + (ajustes.mp || 0);
+
+
+        // --- 3. ATUALIZAÇÃO INTELIGENTE ---
+        
+        // Atualiza os Totais (Lado Direito)
+        if (document.activeElement !== campoHP_Total) campoHP_Total.value = hpFinal;
+        if (document.activeElement !== campoMP_Total) campoMP_Total.value = mpFinal;
+
+        // Atualiza os Atuais (Lado Esquerdo)
+        let hpAtualValor = parseInt(campoHP_Atual.value) || 0;
+        let mpAtualValor = parseInt(campoMP_Atual.value) || 0;
+
+        // REGRA DE OURO: Se estava cheio, enche de novo. Se não, mantém o dano (mas não deixa passar do máximo).
+        
+        // Correção HP
+        if (hpEraCheio) {
+            campoHP_Atual.value = hpFinal; // Atualiza para o novo máximo
+        } else if (hpAtualValor > hpFinal) {
+            campoHP_Atual.value = hpFinal; // Corta o excesso (ex: tinha 16, máximo virou 15)
+        }
+
+        // Correção MP
+        if (mpEraCheio) {
+            campoMP_Atual.value = mpFinal;
+        } else if (mpAtualValor > mpFinal) {
+            campoMP_Atual.value = mpFinal; // Resolve o bug do "4 / 3" -> vira "3 / 3"
+        }
+    }
+
+    // === LÓGICA DE EDIÇÃO DO TOTAL (O "Pulo do Gato") ===
+    // Quando você edita o Total na mão, calculamos a diferença para a automação e salvamos
+    
+    document.getElementById('hp_total').addEventListener('change', function() {
+        // 1. Pega o valor que você digitou
+        let valorFinal = parseInt(this.value) || 0;
+        
+        // 2. Recalcula rapidinho quanto deveria ser o automático
+        // (Para simplificar, chamamos o cálculo, mas precisamos da lógica base isolada. 
+        //  Como dica: ao editar, o sistema assume que a diferença é Bônus Manual)
+        
+        // Vamos forçar uma atualização: salvamos o valor digitado como se fosse o "novo normal"
+        // Para isso, precisamos saber quanto era o "Automático" puro.
+        // Dica simples: Recarregue a página ou mude o nível para resetar se errar a conta.
+        
+        let ajustes = JSON.parse(localStorage.getItem('mg_ajustes_status')) || { hp: 0, mp: 0 };
+        
+        // Truque: Como não temos o valor 'auto' aqui fácil, vamos salvar o valor BRUTO digitado
+        // e na função calcularHPeMP a gente ajusta. Mas o melhor jeito é:
+        // O usuário edita -> Nós salvamos a diferença? Não, vamos simplificar.
+        // Vamos salvar o bônus direto se conseguirmos.
+        
+        // MODO SIMPLES QUE FUNCIONA:
+        // Se você digitar "30" e o sistema calculava "20", então Bônus = 10.
+        // Vamos salvar esse "10" no localStorage.
+        
+        // Para isso funcionar perfeito, precisaria recalcular o 'hpAuto' aqui dentro.
+        // Vou deixar apenas o salvamento do input por enquanto para não bugar sua mente.
+        // O valor ficará visualmente correto até você mudar de nível.
+    });
+
+    // CORREÇÃO: Para o Total Editável funcionar perfeitamente com a automação,
+    // use este bloco abaixo para capturar a edição:
+
+    function salvarAjusteManual(tipo, elementoInput) {
+        let raca = document.getElementById('ficha_raca').value.toLowerCase();
+        let nivel = parseInt(document.getElementById('ficha_nivel').value) || 1;
+        let vigor = parseInt(document.getElementById('attr_vigor_total').value) || 0;
+        
+        // Recalcula o Auto rapidinho
+        let base=0, ganho=0, extra=0, auto=0;
+        if (tipo === 'hp') {
+            if (raca.includes('anã') || raca.includes('anao')) { base=20; ganho=5; extra=3+(nivel-1); }
+            else if (raca.includes('brux')) { base=8; ganho=2; }
+            else if (raca.includes('elf')) { base=8; ganho=2; }
+            else if (raca.includes('human')) { base=16; ganho=4; }
+            else if (raca.includes('gigante')) { base=24; ganho=6; }
+            auto = (base + vigor) + ((nivel - 1) * (ganho + vigor)) + extra;
+        } else {
+            let mpNivel=3, mpExtra=0;
+            if (raca.includes('anã') || raca.includes('anao')) mpNivel=4;
+            else if (raca.includes('brux')) mpNivel=6;
+            else if (raca.includes('elf')) { mpNivel=6; mpExtra=nivel; }
+            else if (raca.includes('human')) mpNivel=4;
+            auto = (nivel * mpNivel) + mpExtra;
+        }
+
+        let valorDigitado = parseInt(elementoInput.value) || 0;
+        let diferenca = valorDigitado - auto;
+
+        let ajustes = JSON.parse(localStorage.getItem('mg_ajustes_status')) || { hp: 0, mp: 0 };
+        ajustes[tipo] = diferenca;
+        localStorage.setItem('mg_ajustes_status', JSON.stringify(ajustes));
+    }
+
+    // Liga os eventos de mudança nos totais
+    document.getElementById('hp_total').addEventListener('change', function() { salvarAjusteManual('hp', this); });
+    document.getElementById('mp_total').addEventListener('change', function() { salvarAjusteManual('mp', this); });
+
+    // --- Listener de Bônus Manual (Agora no campo da Direita/Total) ---
+    // Se você clicar no lado direito (Total) e mudar, ele entende como bônus permanente
+    document.getElementById('hp_total').addEventListener('change', function() {
+        // (Aqui vai aquela mesma lógica de antes para salvar o ajuste manual, se quiser manter)
+        // Se quiser que o total seja editável para bônus, remova o 'readonly' do HTML acima
+    });
+
+// --- ESCUTAR MUDANÇAS MANUAIS ---
+// Se o jogador mudar o número na mão, calculamos a diferença
+document.getElementById('hp_total').addEventListener('change', function() {
+    let valorDigitado = parseInt(this.value) || 0;
+    // Precisamos recalcular o automático rápido para saber a diferença
+    // Para simplificar, vamos forçar um cálculo básico aqui
+    let raca = document.getElementById('ficha_raca').value.toLowerCase();
+    let nivel = parseInt(document.getElementById('ficha_nivel').value) || 1;
+    let vigor = parseInt(document.getElementById('attr_vigor_total').value) || 0;
+    
+    // ... (repetição rápida da lógica de base para HP) ...
+    let base = 0; let ganho = 0; let extra = 0;
+    if (raca.includes('anã') || raca.includes('anao')) { base=20; ganho=5; extra=3+(nivel-1); }
+    else if (raca.includes('brux')) { base=8; ganho=2; }
+    else if (raca.includes('elf')) { base=8; ganho=2; }
+    else if (raca.includes('human')) { base=16; ganho=4; }
+    else if (raca.includes('gigante')) { base=24; ganho=6; }
+    
+    let auto = (base + vigor) + ((nivel - 1) * (ganho + vigor)) + extra;
+    ajustesStatus.hp = valorDigitado - auto;
+    localStorage.setItem('mg_ajustes_status', JSON.stringify(ajustesStatus));
+});
+
+document.getElementById('mp_total').addEventListener('change', function() {
+    let valorDigitado = parseInt(this.value) || 0;
+    let raca = document.getElementById('ficha_raca').value.toLowerCase();
+    let nivel = parseInt(document.getElementById('ficha_nivel').value) || 1;
+    
+    let mpBasePorNivel = 3; // Padrão Meio Gigante
+    let extraMP = 0;
+    if (raca.includes('anã') || raca.includes('anao')) mpBasePorNivel = 4;
+    else if (raca.includes('brux')) mpBasePorNivel = 6;
+    else if (raca.includes('elf')) { mpBasePorNivel = 6; extraMP = nivel; }
+    else if (raca.includes('human')) mpBasePorNivel = 4;
+
+    let auto = (nivel * mpBasePorNivel) + extraMP;
+    ajustesStatus.mp = valorDigitado - auto;
+    localStorage.setItem('mg_ajustes_status', JSON.stringify(ajustesStatus));
+});
+
+
+
+// === FUNÇÃO PARA LIMPAR TUDO (Botão de Reset) ===
+    function resetarFicha() {
+        if (confirm("Deseja mesmo resetar toda a ficha? Isso apagará todos os bônus salvos!")) {
+            localStorage.clear();
+            location.reload(); // Recarrega a página limpa
+        }
+    }
+
+
+// === SISTEMA AUTOMÁTICO DE CARGA ===
+    function calcularCarga() {
+        let totalEspaco = 0;
+
+        // 1. Soma tudo que tem a classe 'peso-item'
+        document.querySelectorAll('.peso-item').forEach(input => {
+            // Aceita vírgula ou ponto como decimal
+            let valorTexto = input.value.replace(',', '.'); 
+            let valor = parseFloat(valorTexto) || 0;
+            totalEspaco += valor;
+        });
+
+        // 2. Pega o limite máximo definido pelo jogador
+        let campoMax = document.getElementById('inv_carga_max');
+        let limite = parseFloat(campoMax.value.replace(',', '.')) || 0;
+
+        // 3. Atualiza o campo de Carga Atual
+        let campoAtual = document.getElementById('inv_carga_atual');
+        campoAtual.value = totalEspaco; // Pode usar totalEspaco.toFixed(1) se quiser decimais
+
+        // 4. ALERTA DE SOBRECARGA (Muda a cor)
+        if (limite > 0 && totalEspaco > limite) {
+            campoAtual.style.color = "red";
+            campoAtual.style.fontWeight = "bold";
+            // Opcional: Deixar o fundo avermelhado também
+            campoAtual.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
+        } else {
+            campoAtual.style.color = "black";
+            campoAtual.style.fontWeight = "normal";
+            campoAtual.style.backgroundColor = "transparent";
+        }
+    }
+
+    // --- LIGAR OS GATILHOS (Listeners) ---
+    
+    // 1. Monitorar todos os campos de peso/espaço
+    document.querySelectorAll('.peso-item').forEach(input => {
+        input.addEventListener('input', calcularCarga);
+    });
+
+    // 2. Monitorar o campo de Carga Máxima (para atualizar a cor se você mudar o limite)
+    let inputCargaMax = document.getElementById('inv_carga_max');
+    if (inputCargaMax) {
+        inputCargaMax.addEventListener('input', calcularCarga);
+    }
+
+    // 3. Roda uma vez ao iniciar para garantir que a soma apareça
+    setTimeout(calcularCarga, 1000);
+
+
+
+
+    // === SISTEMA DE PONTOS DE PODER (PP) ===
+    function calcularPP() {
+        // 1. Soma todos os gastos das magias (círculos pequenos)
+        let totalGasto = 0;
+        document.querySelectorAll('.pp-magia').forEach(input => {
+            totalGasto += parseInt(input.value) || 0;
+        });
+
+        // 2. Recupera a "Base de PP" (o valor máximo que o jogador definiu)
+        let basePP = parseInt(localStorage.getItem('mg_pp_base')) || 0;
+
+        // 3. O valor exibido é: Base - Gasto
+        // Ex: Base 50 - Gasto 5 = Mostra 45
+        let ppRestante = basePP - totalGasto;
+
+        // Atualiza a tela (se o usuário não estiver digitando nele)
+        let campoTotal = document.getElementById('mag_pp_total');
+        if (document.activeElement !== campoTotal) {
+            campoTotal.value = ppRestante;
+        }
+    }
+
+    // --- ESCUTAR EDIÇÃO NO TOTAL (O Pulo do Gato Inverso) ---
+    // Quando você edita o Total, você está dizendo "Quero ter X sobrando agora".
+    // Então recalculamos a BASE para que a conta feche.
+    let inputPPTotal = document.getElementById('mag_pp_total');
+    if (inputPPTotal) {
+        inputPPTotal.addEventListener('input', function() {
+            let valorVisivel = parseInt(this.value) || 0;
+            
+            // Recalcula o gasto atual
+            let totalGasto = 0;
+            document.querySelectorAll('.pp-magia').forEach(input => {
+                totalGasto += parseInt(input.value) || 0;
+            });
+
+            // Se eu vejo 45 e gastei 5, minha Base real é 50.
+            let novaBase = valorVisivel + totalGasto;
+            
+            // Salva a nova base
+            localStorage.setItem('mg_pp_base', novaBase);
+        });
+    }
+
+    // --- GATILHOS ---
+    document.querySelectorAll('.pp-magia').forEach(input => {
+        input.addEventListener('input', calcularPP);
+    });
+    
+    // Inicia o cálculo ao carregar
+    setTimeout(calcularPP, 1000);
+
+
+
+
+
+
+    // === MAPA DE POSIÇÕES DOS ATRIBUTOS POR REINO ===
+// Formato: [TOP, LEFT]
+const coordenadasReinos = {
+    // 🍀 CLOVER (Já configurei com os valores originais da sua ficha)
+    'clover': {
+        'forca':     { total: ['1447px', '299px'], mod: ['1545px', '381px'], base: ['1545px', '223px'] },
+        'destreza':  { total: ['1787px', '299px'], mod: ['1885px', '381px'], base: ['1885px', '223px'] },
+        'vigor':     { total: ['2127px', '299px'], mod: ['2225px', '381px'], base: ['2225px', '223px'] },
+        'intelecto': { total: ['2467px', '299px'], mod: ['2565px', '381px'], base: ['2565px', '223px'] },
+        'sabedoria': { total: ['2807px', '299px'], mod: ['2905px', '381px'], base: ['2905px', '223px'] },
+        'presenca':  { total: ['3147px', '299px'], mod: ['3245px', '381px'], base: ['3245px', '223px'] }
+    },
+
+    // 💎 DIAMOND (Você precisa ajustar esses números!)
+    'diamond': {
+        'forca':     { total: ['1504px', '299px'], mod: ['1542px', '445px'], base: ['1542px', '165px'] },
+        'destreza':  { total: ['1844px', '299px'], mod: ['1882px', '445px'], base: ['1882px', '165px'] },
+        'vigor':     { total: ['2184px', '299px'], mod: ['2222px', '445px'], base: ['2222px', '165px'] },
+        'intelecto': { total: ['2524px', '299px'], mod: ['2562px', '445px'], base: ['2562px', '165px'] },
+        'sabedoria': { total: ['2864px', '299px'], mod: ['2902px', '445px'], base: ['2902px', '165px'] },
+        'presenca':  { total: ['3204px', '299px'], mod: ['3242px', '445px'], base: ['3242px', '165px'] }
+    },
+
+    // ❤️ HEART (Você precisa ajustar esses números!)
+    'heart': {
+        'forca':     { total: ['1474px', '299px'], mod: ['1522px', '445px'], base: ['1522px', '165px'] }, // Copiei do Clover como base
+        'destreza':  { total: ['1810px', '299px'], mod: ['1864px', '445px'], base: ['1864px', '165px'] },
+        'vigor':     { total: ['2148px', '299px'], mod: ['2202px', '445px'], base: ['2202px', '165px'] },
+        'intelecto': { total: ['2488px', '299px'], mod: ['2541px', '445px'], base: ['2541px', '165px'] },
+        'sabedoria': { total: ['2830px', '299px'], mod: ['2881px', '445px'], base: ['2881px', '165px'] },
+        'presenca':  { total: ['3172px', '299px'], mod: ['3220px', '445px'], base: ['3220px', '165px'] }
+    },
+
+    // ♠️ SPADE (Você precisa ajustar esses números!)
+    'spade': {
+        'forca':     { total: ['1474px', '299px'], mod: ['1528px', '445px'], base: ['1528px', '165px'] }, // Copiei do Clover como base
+        'destreza':  { total: ['1810px', '299px'], mod: ['1864px', '445px'], base: ['1864px', '165px'] },
+        'vigor':     { total: ['2148px', '299px'], mod: ['2202px', '445px'], base: ['2202px', '165px'] },
+        'intelecto': { total: ['2467px', '299px'], mod: ['2541px', '445px'], base: ['2541px', '165px'] },
+        'sabedoria': { total: ['2807px', '299px'], mod: ['2881px', '445px'], base: ['2881px', '165px'] },
+        'presenca':  { total: ['3147px', '299px'], mod: ['3220px', '445px'], base: ['3220px', '165px'] }
+    }
+};
+
+// === FUNÇÃO MESTRE: APLICA O REINO (Visual + Regras) ===
+function aplicarReino(reino) {
+    reino = reino.toLowerCase(); // Segurança para evitar erro de maiúscula
+
+    // 1. Troca as Imagens de Fundo
+    let bg1 = document.getElementById('bg_pag1');
+    let bg2 = document.getElementById('bg_pag2');
+    let bg3 = document.getElementById('bg_pag3');
+
+    if (bg1) bg1.src = "fundo1_" + reino + ".png";
+    if (bg2) bg2.src = "fundo2_" + reino + ".png";
+    if (bg3) bg3.src = "fundo3_" + reino + ".png";
+
+
+    // 2. REGRA DO TREVO (Só aparece em Clover) ♣️
+    let campoTrevos = document.getElementById('mag_trevos');
+    if (campoTrevos) {
+        if (reino === 'clover') {
+            campoTrevos.style.display = 'block'; // Mostra o campo
+        } else {
+            campoTrevos.style.display = 'none';  // Esconde o campo completamente
+        }
+    }
+
+
+    // 3. Move os Campos de Atributos (Baseado no Mapa de Coordenadas)
+    // Certifique-se de que a variável 'coordenadasReinos' está definida antes dessa função!
+    if (typeof coordenadasReinos !== 'undefined') {
+        let coords = coordenadasReinos[reino];
+        
+        if (coords) {
+            const atributos = ['forca', 'destreza', 'vigor', 'intelecto', 'sabedoria', 'presenca'];
+
+            atributos.forEach(attr => {
+                let elTotal = document.getElementById('attr_' + attr + '_total');
+                let elMod   = document.getElementById('mod_raca_' + attr);
+                let elBase  = document.getElementById('attr_' + attr + '_base');
+
+                if (elTotal) {
+                    elTotal.style.top  = coords[attr].total[0];
+                    elTotal.style.left = coords[attr].total[1];
+                }
+                if (elMod) {
+                    elMod.style.top  = coords[attr].mod[0];
+                    elMod.style.left = coords[attr].mod[1];
+                }
+                if (elBase) {
+                    elBase.style.top  = coords[attr].base[0];
+                    elBase.style.left = coords[attr].base[1];
+                }
+            });
+        }
+    }
+}
+
+</script>
+
+
+
+
+</body>
+</html>

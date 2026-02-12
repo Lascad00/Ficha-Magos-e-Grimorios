@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magos & Grimórios - Criação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('https://i.pinimg.com/originals/28/65/59/28655977227d6694692797e0b5718a22.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 40px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 { font-family: 'Cinzel', serif; color: #fff; text-align: center; margin-bottom: 20px; text-shadow: 0 0 10px #a200ff; }
+        
+        /* --- ESTILOS GERAIS --- */
+        .row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .col { flex: 1; }
+        
+        label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.9em; font-weight: bold; }
+        
+        input, select {
+            width: 100%; padding: 12px;
+            background: #1a1a1a; border: 1px solid #333;
+            color: white; font-size: 16px;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+        input:focus, select:focus { border-color: #a200ff; outline: none; box-shadow: 0 0 8px rgba(162, 0, 255, 0.3); }
+
+        /* --- ESTILO DA MÁGICA --- */
+        .magia-container {
+            background: #151515;
+            padding: 15px;
+            border: 1px solid #a200ff;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .btn-sorteio {
+            background: linear-gradient(45deg, #6a00ff, #a200ff);
+            color: white; border: none;
+            cursor: pointer; height: 45px; padding: 0 20px;
+            font-size: 20px;
+            font-weight: bold; border-radius: 4px;
+            transition: 0.3s;
+        }
+        .btn-sorteio:hover { box-shadow: 0 0 15px #a200ff; transform: scale(1.05); }
+
+        /* --- WIZARD (ETAPAS) --- */
+        .etapa { display: none; animation: fadeIn 0.5s; }
+        .etapa.ativa { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .etapa-titulo {
+            color: #a200ff;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- NAVEGAÇÃO --- */
+        .nav-botoes {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .btn-nav {
+            padding: 10px 25px; cursor: pointer; font-weight: bold;
+            border: 1px solid #555; background: #222; color: #fff;
+            border-radius: 4px; transition: 0.2s;
+        }
+        .btn-nav:hover { background: #444; }
+        
+        .btn-avancar { background: #a200ff; border-color: #a200ff; }
+        .btn-avancar:hover { background: #8000cc; }
+
+        /* --- BOTÃO FINAL --- */
+        .btn-final {
+            display: none; 
+            padding: 15px; font-family: 'Cinzel', serif; font-size: 18px;
+            cursor: pointer; background: white; color: black; border: none;
+            transition: 0.3s; width: 100%; margin-top: 20px; font-weight: bold;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+        .btn-final:hover { background: #a200ff; color: white; }
+
+        hr { border: 0; border-top: 1px solid #333; margin: 25px 0; }
+
+        /* --- MODO RESUMO (MOSTRA TUDO) --- */
+        .modo-resumo .etapa { display: block !important; animation: none; margin-bottom: 15px; }
+        .modo-resumo .nav-botoes { display: none !important; }
+        .modo-resumo .etapa-titulo { display: none; }
+        .modo-resumo .btn-final { display: block; }
+        
+        /* Ocultar trevos quando não for Clover */
+        .escondido { display: none !important; }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container" id="containerPrincipal">
+        <h1 id="tituloPrincipal">CRIAR MAGO</h1>
+        
+        <div class="etapa ativa" id="step1">
+            <div class="etapa-titulo">✦ Identidade ✦</div>
+            <div class="row">
+                <div class="col">
+                    <label>Jogador:</label>
+                    <input type="text" id="quiz_jogador" placeholder="Seu nome real" autofocus>
+                </div>
+                <div class="col">
+                    <label>Personagem:</label>
+                    <input type="text" id="quiz_nome" placeholder="Nome do Mago">
+                </div>
+            </div>
+        </div>
+
+        <div class="etapa" id="step2">
+            <div class="etapa-titulo">✦ Origem e Nação ✦</div>
+            <div class="row">
+                <div class="col">
+                    <label>Raça:</label>
+                    <select id="quiz_raca">
+                        <option value="Humano">Humano</option>
+                        <option value="Elfo">Elfo</option>
+                        <option value="Anão">Anão</option>
+                        <option value="Mestiço">Mestiço</option>
+                        <option value="Meio-Gigante">Meio-Gigante</option>
+                        <option value="Bruxa">Bruxa</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Reino:</label>
+                    <select id="quiz_reino">
+                        <option value="Clover">Clover (Trevo)</option>
+                        <option value="Diamond">Diamond (Diamante)</option>
+                        <option value="Heart">Heart (Coração)</option>
+                        <option value="Spade">Spade (Espada)</option>
+                    </select>
+                </div>
+            </div>
+            <p style="text-align: center; color: #666; font-size: 0.9em; margin-top: 10px;">
+                (A escolha do Reino afeta o visual do Grimório)
+            </p>
+        </div>
+
+        <div class="etapa" id="step3">
+            <div class="etapa-titulo">✦ História ✦</div>
+            <div class="row">
+                <div class="col">
+                    <label>Afiliação (Esquadrão/Grupo):</label>
+                    <input type="text" id="quiz_afiliacao">
+                </div>
+                <div class="col">
+                    <label>Origem (Cidade/Vila):</label>
+                    <input type="text" id="quiz_origem">
+                </div>
+            </div>
+        </div>
+
+        <div class="etapa" id="step4">
+            <div class="etapa-titulo">✦ Status Inicial ✦</div>
+            <div class="row">
+                <div class="col" style="flex: 1; max-width: 80px;">
+                    <label>Nível:</label>
+                    <input type="number" id="quiz_nivel" value="1">
+                </div>
+                <div class="col" style="flex: 3;">
+                    <label>Patente:</label>
+                    <input type="text" id="quiz_patente" placeholder="Ex: Cavaleiro Mágico Júnior">
+                </div>
+                <div class="col" style="flex: 3;">
+                    <label>Alinhamento:</label>
+                    <select id="quiz_alinhamento">
+                        <option value="Neutro">Neutro</option>
+                        <option value="Leal e Bom">Leal e Bom</option>
+                        <option value="Leal e Neutro">Leal e Neutro</option>
+                        <option value="Leal e Mau">Leal e Mau</option>
+                        <option value="Neutro e Bom">Neutro e Bom</option>
+                        <option value="Neutro e Mau">Neutro e Mau</option>
+                        <option value="Caótico e Bom">Caótico e Bom</option>
+                        <option value="Caótico e Neutro">Caótico e Neutro</option>
+                        <option value="Caótico e Mau">Caótico e Mau</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="etapa" id="step5">
+            <div class="etapa-titulo">✦ Características Físicas ✦</div>
+            <div class="row">
+                <div class="col"><label>Idade:</label><input type="text" id="quiz_idade"></div>
+                <div class="col"><label>Altura:</label><input type="text" id="quiz_altura"></div>
+                <div class="col"><label>Peso:</label><input type="text" id="quiz_peso"></div>
+            </div>
+            
+            <hr>
+            <label>Estilo da Ficha:</label>
+            <select id="quiz_estilo">
+                <option value="fundo.png">Padrão (Magos & Grimórios)</option>
+            </select>
+        </div>
+
+        <div class="etapa" id="step6">
+            <div class="etapa-titulo">✦ O Despertar do Grimório ✦</div>
+            
+            <div class="magia-container">
+                <div style="flex: 2;">
+                    <label>Atributo Mágico:</label>
+                    <input type="text" id="quiz_magia" placeholder="Role o dado ou digite...">
+                </div>
+                
+                <div style="flex: 1;" id="containerTrevos">
+                    <label>Trevos:</label>
+                    <input type="text" id="quiz_trevos" placeholder="?" style="text-align: center;" readonly>
+                </div>
+                
+                <button class="btn-sorteio" onclick="rolarDestino()">🎲</button>
+            </div>
+            
+            <p style="text-align: center; color: #666; font-size: 0.9em;">
+                Clique no dado para sortear seu destino ou digite sua magia manualmente.
+            </p>
+        </div>
+
+
+        <div class="nav-botoes" id="barraNav">
+            <button class="btn-nav" onclick="mudarPasso(-1)" id="btnVoltar">← Voltar</button>
+            <div style="color: #444; align-self: center;" id="contadorPassos">1 / 6</div>
+            <button class="btn-nav btn-avancar" onclick="mudarPasso(1)" id="btnAvancar">Avançar →</button>
+        </div>
+
+        <button class="btn-final" onclick="irParaFicha()">ABRIR GRIMÓRIO</button>
+
+    </div>
+
+    <script>
+        // === LÓGICA DO PASSO A PASSO (WIZARD) ===
+        let passoAtual = 1;
+        const totalPassos = 6;
+
+        function mudarPasso(direcao) {
+            // Esconde o atual
+            document.querySelector(`#step${passoAtual}`).classList.remove('ativa');
+            
+            passoAtual += direcao;
+            if (passoAtual < 1) passoAtual = 1;
+            
+            // SE FOR PARA O FINAL (RESUMO)
+            if (passoAtual > totalPassos) {
+                mostrarResumo();
+                return;
+            }
+
+            // === LÓGICA DO REINO (SE ENTRAR NO PASSO 6) ===
+            if (passoAtual === 6) {
+                verificarReino();
+            }
+
+            // Mostra o novo passo
+            document.querySelector(`#step${passoAtual}`).classList.add('ativa');
+            atualizarInterface();
+        }
+
+        // Função para esconder/mostrar os Trevos
+        function verificarReino() {
+            let reinoEscolhido = document.getElementById('quiz_reino').value;
+            let divTrevos = document.getElementById('containerTrevos');
+
+            if (reinoEscolhido === 'Clover') {
+                // Se for Clover, mostra normal
+                divTrevos.classList.remove('escondido');
+            } else {
+                // Se for outro, esconde
+                divTrevos.classList.add('escondido');
+            }
+        }
+
+        function atualizarInterface() {
+            document.getElementById('contadorPassos').innerText = `${passoAtual} / ${totalPassos}`;
+            document.getElementById('btnVoltar').style.visibility = passoAtual === 1 ? 'hidden' : 'visible';
+
+            let btnAv = document.getElementById('btnAvancar');
+            if (passoAtual === totalPassos) {
+                btnAv.innerText = "FINALIZAR ✓";
+                btnAv.style.background = "#fff";
+                btnAv.style.color = "#000";
+            } else {
+                btnAv.innerText = "Avançar →";
+                btnAv.style.background = "#a200ff";
+                btnAv.style.color = "#fff";
+            }
+        }
+
+        function mostrarResumo() {
+            document.getElementById('containerPrincipal').classList.add('modo-resumo');
+            document.getElementById('tituloPrincipal').innerText = "CONFIRMAR DADOS";
+            document.getElementById('barraNav').style.display = 'none';
+            
+            // Garante que a regra do trevo seja aplicada no resumo também
+            verificarReino();
+        }
+
+        // === LISTAS DE MAGIA (Completa) ===
+        const magiasComuns = [
+            "Fogo","Água","Vento","Terra","Raio","Gelo","Luz","Trevas","Areia","Metal","Madeira","Lava","Cinzas","Fumaça","Névoa","Som","Cristal","Veneno","Sombra","Plasma","Sangue","Ossos","Néctar","Pólen","Esporos","Musgo","Videira","Bambu","Mel","Carne","Pele","Cabelo","Dentes","Garras","Presas","Escamas","Chifres","Asas","Penas","Teia","Ferrão","Carapaça","Parasitas","Larvas","Insetos","Bolor","Fungos","Micélio","Florescimento","Germinação","Fotossíntese","Polinização","Regeneração","Cicatrização","Mutação","Evolução","Adaptação","Abelhas","Corvos","Lobos","Ursos","Leões","Serpentes","Águias","Tubarões","Polvos","Maré","Tsunami","Gêiser","Furacão","Tornado","Avalanche","Granizo","Tempestade","Relâmpago","Chuva","Garoa","Dilúvio","Redemoinho","Correnteza","Ondas","Espuma","Nevasca","Orvalho","Geada","Ressaca","Maré Alta","Maré Baixa","Mercúrio","Quartzo","Diamante","Rubi","Safira","Esmeralda","Coral","Concha","Vidro","Ferrugem","Ímã","Bronze","Cobre","Prata","Ouro","Titânio","Platina","Carvão","Giz","Argila","Granito","Basalto","Mármore","Obsidiana","Piche","Cola","Borracha","Sabão","Açúcar","Sal","Pimenta","Vinho","Leite","Seda","Lã","Papel","Tinta","Espada","Lança","Arco","Flecha","Correntes","Algemas","Cadeado","Chave","Estilhaços","Fragmentos","Lâminas","Agulhas","Projétil","Disparo","Rajada","Golpe","Investida","Perfuração","Estocada","Pancada","Impacto","Implosão","Explosão","Detonação","Colapso","Ruptura","Fissura","Corte","Gravidade","Pressão","Impulso","Recuo","Velocidade","Peso","Atrito","Equilíbrio","Vibração","Frequência","Magnetismo","Eletricidade","Ionização","Condutividade","Isolamento","Compressão","Expansão","Distorção","Rotação","Órbita","Gravitação","Eco","Grito","Sussurro","Canção","Melodia","Harmonia","Ruído","Silêncio","Latido","Rugido","Uivo","Chilrear","Grasnar","Estalo","Crepitar","Pulso","Batimento","Ritmo","Cadência","Memória","Sonhos","Pesadelos","Medo","Coragem","Ira","Calma","Orgulho","Inveja","Luxúria","Preguiça","Ganância","Desespero","Esperança","Vontade","Instinto","Intuição","Consciência","Percepção","Reflexo Neural","Adrenalina","Alma","Espírito","Fantasma","Maldição","Benção","Runas","Selos","Sigilos","Contrato","Juramento","Domínio","Reino","Portal","Barreira","Escudo","Invocação","Banimento","Aprisionamento","Selamento","Purificação","Contaminação","Possessão","Exorcismo","Consagração","Profanação","Sacrifício","Ritual","Círculo","Pentagrama","Talismã","Amuleto","Relíquia","Totem","Artefato","Espaço","Tempo","Eclipse","Aurora","Cometa","Meteoro","Estrelas","Galáxia","Nebulosa","Vácuo","Horizonte","Amanhecer","Crepúsculo","Noite","Abismo","Singularidade","Paradoxo","Probabilidade","Coincidência","Sincronia","Intervalo","Instante","Eternidade","Dimensão","Plano Astral","Plano Etéreo","Plano Sombrio","Plano Luminar","Horizonte de Eventos","Combustão","Oxidação","Corrosão","Decaimento","Crescimento","Absorção","Repulsão","Atração","Torção","Contração","Dilatação","Pulsação","Ondulação","Tremor","Abalo","Sismo","Deslizamento","Queda Livre","Levitação","Flutuação","Suspensão","Materialização","Desmaterialização","Solidificação","Liquefação","Vaporização","Cristalização","Mineralização","Fossilização","Transmutação","Conversão","Canalização","Linhas","Cordas","Fios","Tecido","Costura","Bordado","Pintura","Desenho","Escultura","Origami","Amarração","Restrição","Supressão","Amplificação","Intensificação","Atenuação","Neutralização","Dispersão","Ocultação","Invisibilidade","Revelação","Visão","Clarividência","Presságio","Profecia","Sentido","Estrutura","Fundação","Pilar","Coluna","Muralha","Fortaleza","Bastilha","Arquitetura","Formação","Criação","Gênese","Origem","Caminho","Passagem","Travessia","Jornada","Transição","Limiar","Limite","Destino","Sorte","Azar","Caos","Ordem","Autoridade","Comando","Decreto","Dominação","Subjugação","Influência","Persuasão","Controle","Manipulação","Marionetismo","Conexão","Elo","Vínculo","Pacto","União","Fusão","Separação","Ruína","Cataclismo","Devastação","Extermínio","Obliteração","Anulação","Dissolução","Desintegração","Apagamento","Extinção","Fim","Prisma","Reflexo","Espelho","Refração","Clarão","Brilho","Incandescência","Radiação","Calor","Frio","Congelamento","Ebulição","Labareda","Brasa","Faísca","Labirinto","Vórtice Arcano","Prisma Estelar","Maré Lunar","Labareda Solar","Halo","Coroa","Trono","Cetro","Símbolo","Sigilo Vivo","Código Arcano","Linguagem Mágica","Palavra Viva","Nome Verdadeiro","Chamado"
+        ];
+
+        const magiasRaras = [
+            "Luz","Estrelas","Sonhos","Ouro","Aurora","Sorte","Destino",
+            "Nebulosa","Galáxia","Cometa","Meteoro","Espaço","Tempo","Vácuo","Eclipse","Abismo","Dimensão","Paradoxo"
+        ];
+
+        const magiasProibidas = [
+            "Antimagia","Gravidade","Tempo","Espaço","Alma da Palavra",
+            "Maldição","Decadência","Desintegração","Anulação","Vazio",
+            "Caos","Destino","Dimensão"
+        ];
+
+        function rolarDestino() {
+            let campoMagia = document.getElementById('quiz_magia');
+            let campoTrevos = document.getElementById('quiz_trevos');
+            
+            campoMagia.value = "Conectando ao mana...";
+            
+            // Se estiver aparecendo, reseta o trevo
+            if (!document.getElementById('containerTrevos').classList.contains('escondido')) {
+                campoTrevos.value = "🍀";
+            }
+
+            setTimeout(() => {
+                let sorte = Math.random() * 100;
+                let numeroTrevos = 3;
+                let lista = magiasComuns;
+
+                if (sorte >= 99.0) { numeroTrevos = 5; lista = magiasProibidas; }
+                else if (sorte >= 94.0) { numeroTrevos = 4; lista = magiasRaras; }
+                else { numeroTrevos = 3; lista = magiasComuns; }
+
+                let magia = lista[Math.floor(Math.random() * lista.length)];
+
+                // Preenche o campo (agora editável)
+                campoMagia.value = magia;
+                
+                // Preenche trevos (se visível)
+                campoTrevos.value = numeroTrevos + " ♣";
+                
+                // Cores visuais
+                if (numeroTrevos === 3) {
+                    campoTrevos.style.backgroundColor = "#222"; 
+                    campoTrevos.style.color = "#fff";
+                } else if (numeroTrevos === 4) {
+                    campoTrevos.style.backgroundColor = "#d4af37";
+                    campoTrevos.style.color = "#000";
+                } else if (numeroTrevos === 5) {
+                    campoTrevos.style.backgroundColor = "#500";
+                    campoTrevos.style.color = "#f00";
+                    alert("⚠️ ALERTA: GRIMÓRIO DE 5 FOLHAS DETECTADO!");
+                }
+            }, 600);
+        }
+
+        // === SALVAR E IR PARA FICHA ===
+       // === SALVAR E IR PARA FICHA (COM LÓGICA DE APTIDÃO) ===
+        function irParaFicha() {
+            // 1. Salva os campos padrões
+            const ids = [
+                'quiz_jogador', 'quiz_nome', 'quiz_magia', 'quiz_trevos',
+                'quiz_raca', 'quiz_afiliacao', 'quiz_origem', 'quiz_nivel',
+                'quiz_patente', 'quiz_reino', 'quiz_alinhamento',
+                'quiz_idade', 'quiz_altura', 'quiz_peso'
+            ];
+
+            ids.forEach(id => {
+                let nomeChave = id.replace('quiz_', 'mg_');
+                let valor = document.getElementById(id).value;
+                localStorage.setItem(nomeChave, valor);
+            });
+            
+            // 2. LÓGICA DA APTIDÃO ÚNICA (Baseada nos Trevos)
+            let textoTrevos = document.getElementById('quiz_trevos').value; // Ex: "3 ♣" ou "4 ♣"
+            let numeroTrevos = parseInt(textoTrevos) || 0; // Pega só o número
+            let aptidaoTexto = "Nenhuma"; // Padrão 3 folhas
+
+            if (numeroTrevos === 4) {
+                aptidaoTexto = "+1 na CD de feitiços";
+            } else if (numeroTrevos === 5) {
+                aptidaoTexto = "+2 na CD de feitiços";
+            } else {
+                aptidaoTexto = "Nenhuma";
+            }
+            
+            // Salva a aptidão calculada
+            localStorage.setItem('mg_aptidao', aptidaoTexto);
+
+            // 3. Salva fundo e vai
+            localStorage.setItem('mg_fundo', document.getElementById('quiz_estilo').value);
+            window.location.href = 'ficha_M-G.html'; 
+        }
+
+        // Inicializa
+        atualizarInterface();
+    </script>
+
+</body>
+</html>
