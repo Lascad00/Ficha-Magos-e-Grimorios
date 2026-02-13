@@ -2,140 +2,375 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Magos & Grimórios - Criação</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    
+    
     <style>
-        body {
-            background-color: #0a0a0a;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            background-image: url('https://i.pinimg.com/originals/28/65/59/28655977227d6694692797e0b5718a22.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            padding: 20px;
-        }
-
-        .container {
-            background: rgba(0, 0, 0, 0.95);
-            padding: 40px;
-            border: 1px solid #444;
-            border-radius: 8px;
-            width: 100%;
-            max-width: 600px;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-            position: relative;
-            min-height: 450px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        h1 { font-family: 'Cinzel', serif; color: #fff; text-align: center; margin-bottom: 20px; text-shadow: 0 0 10px #a200ff; }
+    /* --- FUNDO E ATMOSFERA --- */
+    body {
+        background-color: #050403; /* Preto quase marrom */
+        color: #e3c686; /* Texto Dourado Claro */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
         
-        /* --- ESTILOS GERAIS --- */
-        .row { display: flex; gap: 15px; margin-bottom: 15px; }
-        .col { flex: 1; }
+        /* Imagem de Fundo Escurecida */
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.pinimg.com/originals/28/65/59/28655977227d6694692797e0b5718a22.png');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        padding: 20px;
+    }
+
+    /* --- O LIVRO (CONTAINER PRINCIPAL) --- */
+    .container {
+        background: linear-gradient(145deg, #120f0e, #080605); /* Gradiente Preto Fosco */
+        padding: 50px;
         
-        label { display: block; margin-bottom: 5px; color: #ccc; font-size: 0.9em; font-weight: bold; }
+        /* Borda Dupla Dourada */
+        border: 2px solid #cfa95c;
+        outline: 1px solid #5a4a2d;
+        outline-offset: -10px;
         
-        input, select {
-            width: 100%; padding: 12px;
-            background: #1a1a1a; border: 1px solid #333;
-            color: white; font-size: 16px;
-            box-sizing: border-box;
-            border-radius: 4px;
-        }
-        input:focus, select:focus { border-color: #a200ff; outline: none; box-shadow: 0 0 8px rgba(162, 0, 255, 0.3); }
-
-        /* --- ESTILO DA MÁGICA --- */
-        .magia-container {
-            background: #151515;
-            padding: 15px;
-            border: 1px solid #a200ff;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            align-items: flex-end;
-        }
-
-        .btn-sorteio {
-            background: linear-gradient(45deg, #6a00ff, #a200ff);
-            color: white; border: none;
-            cursor: pointer; height: 45px; padding: 0 20px;
-            font-size: 20px;
-            font-weight: bold; border-radius: 4px;
-            transition: 0.3s;
-        }
-        .btn-sorteio:hover { box-shadow: 0 0 15px #a200ff; transform: scale(1.05); }
-
-        /* --- WIZARD (ETAPAS) --- */
-        .etapa { display: none; animation: fadeIn 0.5s; }
-        .etapa.ativa { display: block; }
+        border-radius: 12px;
+        width: 100%;
+        max-width: 650px;
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .etapa-titulo {
-            color: #a200ff;
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 1.2em;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* --- NAVEGAÇÃO --- */
-        .nav-botoes {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-            border-top: 1px solid #333;
-            padding-top: 20px;
-        }
-
-        .btn-nav {
-            padding: 10px 25px; cursor: pointer; font-weight: bold;
-            border: 1px solid #555; background: #222; color: #fff;
-            border-radius: 4px; transition: 0.2s;
-        }
-        .btn-nav:hover { background: #444; }
+        /* Sombra Mágica Dourada */
+        box-shadow: 0 0 60px rgba(0, 0, 0, 1), 0 0 20px rgba(207, 169, 92, 0.15);
         
-        .btn-avancar { background: #a200ff; border-color: #a200ff; }
-        .btn-avancar:hover { background: #8000cc; }
-
-        /* --- BOTÃO FINAL --- */
-        .btn-final {
-            display: none; 
-            padding: 15px; font-family: 'Cinzel', serif; font-size: 18px;
-            cursor: pointer; background: white; color: black; border: none;
-            transition: 0.3s; width: 100%; margin-top: 20px; font-weight: bold;
-            box-shadow: 0 0 15px rgba(255,255,255,0.2);
-        }
-        .btn-final:hover { background: #a200ff; color: white; }
-
-        hr { border: 0; border-top: 1px solid #333; margin: 25px 0; }
-
-        /* --- MODO RESUMO (MOSTRA TUDO) --- */
-        .modo-resumo .etapa { display: block !important; animation: none; margin-bottom: 15px; }
-        .modo-resumo .nav-botoes { display: none !important; }
-        .modo-resumo .etapa-titulo { display: none; }
-        .modo-resumo .btn-final { display: block; }
+        position: relative;
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         
-        /* Ocultar trevos quando não for Clover */
-        .escondido { display: none !important; }
+        /* Animação suave de flutuar */
+        animation: flutuar 6s ease-in-out infinite;
+    }
+
+    @keyframes flutuar {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* --- TÍTULOS --- */
+    h1 { 
+        font-family: 'Cinzel', serif; 
+        color: #cfa95c; 
+        text-align: center; 
+        margin-bottom: 30px; 
+        font-size: 2.5em;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        text-shadow: 0 2px 10px rgba(0,0,0,1);
+        border-bottom: 1px solid #cfa95c40;
+        padding-bottom: 15px;
+    }
+    
+    .etapa-titulo {
+        color: #fff;
+        font-family: 'Cinzel', serif;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.4em;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.9;
+    }
+
+    /* --- FORMULÁRIO (ESTILO CONTRATO) --- */
+    .row { display: flex; gap: 25px; margin-bottom: 25px; }
+    .col { flex: 1; }
+    
+    label { 
+        display: block; 
+        margin-bottom: 8px; 
+        color: #887050; /* Dourado escuro */
+        font-size: 0.85em; 
+        font-weight: bold; 
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* Inputs que parecem linhas de escrita mágica */
+    input, select {
+        width: 100%; 
+        padding: 10px 5px;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #333; /* Linha discreta */
+        color: #fff; 
+        font-family: 'Cinzel', serif; /* Fonte temática */
+        font-size: 18px;
+        transition: 0.3s;
+        border-radius: 0;
+    }
+    
+    /* Select precisa de um fundo senão fica transparente demais */
+    select { background-color: #0a0806; }
+
+    input:focus, select:focus { 
+        border-bottom-color: #cfa95c; /* Brilha dourado ao clicar */
+        outline: none; 
+        background: linear-gradient(to top, rgba(207, 169, 92, 0.1), transparent);
+    }
+    
+    input::placeholder { color: #444; font-family: sans-serif; font-size: 14px; font-style: italic; }
+
+    /* --- ÁREA DA MÁGICA (SORTEIO) --- */
+    .magia-container {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        border: 1px dashed #cfa95c40;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: flex-end;
+    }
+
+    .btn-sorteio {
+        background: #111;
+        color: #cfa95c; 
+        border: 1px solid #cfa95c;
+        cursor: pointer; 
+        height: 45px; width: 50px;
+        font-size: 24px;
+        border-radius: 8px;
+        transition: 0.3s;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .btn-sorteio:hover { 
+        background: #cfa95c; 
+        color: #000;
+        box-shadow: 0 0 20px rgba(207, 169, 92, 0.4);
+        transform: rotate(180deg);
+    }
+
+    /* --- BOTÕES DE NAVEGAÇÃO --- */
+    .nav-botoes {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        border-top: 1px solid #333;
+        padding-top: 25px;
+    }
+
+    .btn-nav {
+        padding: 12px 30px; 
+        cursor: pointer; 
+        font-family: 'Cinzel', serif;
+        font-weight: bold;
+        font-size: 14px;
+        text-transform: uppercase;
+        border: 1px solid #444; 
+        background: transparent; 
+        color: #888;
+        border-radius: 4px; 
+        transition: 0.3s;
+    }
+    .btn-nav:hover { color: #fff; border-color: #fff; }
+    
+    /* Botão Avançar (Dourado) */
+    .btn-avancar { 
+        background: linear-gradient(to bottom, #cfa95c, #8a6e30);
+        border: none;
+        color: #000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .btn-avancar:hover { 
+        filter: brightness(1.2); 
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(207, 169, 92, 0.4);
+        color: #000; /* Garante contraste */
+    }
+
+    /* --- BOTÃO FINAL (ABRIR GRIMÓRIO) --- */
+    .btn-final {
+        display: none; 
+        padding: 20px; 
+        font-family: 'Cinzel', serif; 
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
         
-    </style>
+        cursor: pointer; 
+        background: transparent; 
+        color: #cfa95c; 
+        border: 2px solid #cfa95c;
+        
+        transition: 0.4s; 
+        width: 100%; 
+        margin-top: 30px; 
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-final:hover { 
+        background: #cfa95c; 
+        color: #000; 
+        box-shadow: 0 0 40px rgba(207, 169, 92, 0.6);
+    }
+
+    hr { border: 0; border-top: 1px solid #333; margin: 30px 0; }
+
+    /* --- WIZARD (ETAPAS) --- */
+    .etapa { display: none; animation: fadeIn 0.6s ease; }
+    .etapa.ativa { display: block; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+        to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* --- MODO RESUMO --- */
+    .modo-resumo .etapa { display: block !important; animation: none; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 15px; }
+    .modo-resumo .nav-botoes { display: none !important; }
+    .modo-resumo .etapa-titulo { color: #cfa95c; text-align: left; font-size: 1em; margin-bottom: 10px; }
+    .modo-resumo .btn-final { display: block; }
+    .modo-resumo label { display: inline-block; width: 100px; color: #666; }
+    .modo-resumo input { width: auto; display: inline-block; border: none; font-size: 16px; color: #fff; pointer-events: none; }
+    
+    .escondido { display: none !important; }
+    
+    /* Ajuste para o Trevo brilhar */
+    #quiz_trevos { 
+        font-weight: bold; 
+        text-shadow: 0 0 5px currentColor;
+    }
+
+
+
+
+
+    /* --- CORREÇÃO DO MENU SUSPENSO (DROPDOWN) --- */
+
+/* Estilo do seletor fechado */
+select {
+    background-color: #120f0e; /* Fundo escuro */
+    color: #e3c686;            /* Texto dourado */
+    cursor: pointer;
+}
+
+/* O SEGREDO: Estilo das opções quando abre a lista */
+select option {
+    background-color: #0a0806; /* Fundo Preto Profundo */
+    color: #e3c686;            /* Texto Dourado */
+    padding: 15px;
+    font-size: 16px;
+    font-family: sans-serif;   /* Fonte limpa para ler melhor */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- ANIMAÇÃO DO RITUAL (VERSÃO IMAGEM 2D) --- */
+
+/* Fundo Escuro (Mantido) */
+.ritual-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.92); /* Um pouco mais transparente pra ver o fundo */
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    backdrop-filter: blur(5px); /* Borra o fundo do site */
+}
+
+/* A Imagem do Grimório */
+.grimorio-imagem {
+    width: 250px;  /* Tamanho base */
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.8)); /* Sombra inicial */
+    transition: transform 0.3s, filter 0.3s;
+    opacity: 0; /* Começa invisível pra fazer a entrada */
+    margin-left: 58px;
+}
+
+/* --- ANIMAÇÕES --- */
+
+/* Entrada Triunfal (Aparece devagar e sobe) */
+@keyframes entrada-misteriosa {
+    from { opacity: 0; transform: translateY(50px) scale(0.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Tremer Violento (Tensão máxima) */
+@keyframes tremer-imagem {
+    0% { transform: translate(2px, 2px) rotate(1deg); }
+    20% { transform: translate(-2px, -1px) rotate(-1deg); }
+    40% { transform: translate(1px, -2px) rotate(2deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    80% { transform: translate(2px, -1px) rotate(-2deg); }
+    100% { transform: translate(-1px, 2px) rotate(1deg); }
+}
+
+/* FLASH BRANCO (Versão Cortina) */
+@keyframes flash-branco {
+    0% { background-color: rgba(255,255,255,0); }
+    30% { background-color: rgba(255,255,255,1); } /* Fica branco rápido */
+    70% { background-color: rgba(255,255,255,1); } /* SEGURA O BRANCO (A mágica acontece aqui) */
+    100% { background-color: rgba(255,255,255,0); } /* Revela o texto devagar */
+}
+
+/* --- ESTADOS DA IMAGEM (Classes do JS) --- */
+
+/* 1. Aparecendo */
+.anim-entrada {
+    animation: entrada-misteriosa 1.5s ease-out forwards;
+}
+
+/* 2. Vibrando e Brilhando (O CLÍMAX) */
+.anim-tremer {
+    animation: tremer-imagem 0.1s infinite !important;
+}
+
+/* --- AURAS DE RARIDADE (Brilho ao redor da imagem) --- */
+/* Comum (Azul Mágico) */
+.aura-comum { 
+    filter: drop-shadow(0 0 30px #0088ff) brightness(1.2);
+}
+/* Rara (Dourado Imperial) */
+.aura-rara { 
+    filter: drop-shadow(0 0 50px #ffd700) brightness(1.3);
+}
+/* Proibida (Vermelho Demoníaco) */
+.aura-proibida { 
+    filter: drop-shadow(0 0 70px #ff0000) brightness(1.5) contrast(1.2);
+}
+
+/* Texto */
+.texto-ritual {
+    margin-top: 30px;
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    font-size: 26px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    opacity: 0; /* Começa invisível */
+    animation: entrada-misteriosa 1.5s ease-out 0.5s forwards; /* Aparece depois da imagem */
+}
+</style>
 </head>
 <body>
 
@@ -157,7 +392,7 @@
         </div>
 
         <div class="etapa" id="step2">
-            <div class="etapa-titulo">✦ Origem e Nação ✦</div>
+            <div class="etapa-titulo">✦ Identidade ✦</div>
             <div class="row">
                 <div class="col">
                     <label>Raça:</label>
@@ -165,7 +400,7 @@
                         <option value="Humano">Humano</option>
                         <option value="Elfo">Elfo</option>
                         <option value="Anão">Anão</option>
-                        <option value="Mestiço">Mestiço</option>
+                    
                         <option value="Meio-Gigante">Meio-Gigante</option>
                         <option value="Bruxa">Bruxa</option>
                     </select>
@@ -181,19 +416,19 @@
                 </div>
             </div>
             <p style="text-align: center; color: #666; font-size: 0.9em; margin-top: 10px;">
-                (A escolha do Reino afeta o visual do Grimório)
+                
             </p>
         </div>
 
         <div class="etapa" id="step3">
-            <div class="etapa-titulo">✦ História ✦</div>
+            <div class="etapa-titulo">✦ Ligação ✦</div>
             <div class="row">
                 <div class="col">
                     <label>Afiliação (Esquadrão/Grupo):</label>
                     <input type="text" id="quiz_afiliacao">
                 </div>
                 <div class="col">
-                    <label>Origem (Cidade/Vila):</label>
+                    <label>Origem (Ocupação Anterior):</label>
                     <input type="text" id="quiz_origem">
                 </div>
             </div>
@@ -210,7 +445,20 @@
                     <label>Patente:</label>
                     <input type="text" id="quiz_patente" placeholder="Ex: Cavaleiro Mágico Júnior">
                 </div>
-                <div class="col" style="flex: 3;">
+               
+            </div>
+        </div>
+
+        <div class="etapa" id="step5">
+            <div class="etapa-titulo">✦ Características Físicas/ Mentais ✦</div>
+            <div class="row">
+                <div class="col"><label>Idade:</label><input type="text" id="quiz_idade"></div>
+                <div class="col"><label>Altura:</label><input type="text" id="quiz_altura"></div>
+                <div class="col"><label>Peso:</label><input type="text" id="quiz_peso"></div>
+            </div>
+            
+            <hr>
+             <div class="col" style="flex: 3;">
                     <label>Alinhamento:</label>
                     <select id="quiz_alinhamento">
                         <option value="Neutro">Neutro</option>
@@ -224,22 +472,6 @@
                         <option value="Caótico e Mau">Caótico e Mau</option>
                     </select>
                 </div>
-            </div>
-        </div>
-
-        <div class="etapa" id="step5">
-            <div class="etapa-titulo">✦ Características Físicas ✦</div>
-            <div class="row">
-                <div class="col"><label>Idade:</label><input type="text" id="quiz_idade"></div>
-                <div class="col"><label>Altura:</label><input type="text" id="quiz_altura"></div>
-                <div class="col"><label>Peso:</label><input type="text" id="quiz_peso"></div>
-            </div>
-            
-            <hr>
-            <label>Estilo da Ficha:</label>
-            <select id="quiz_estilo">
-                <option value="fundo.png">Padrão (Magos & Grimórios)</option>
-            </select>
         </div>
 
         <div class="etapa" id="step6">
@@ -441,7 +673,166 @@
 
         // Inicializa
         atualizarInterface();
-    </script>
+   
+   
+   
+ // ======================================================
+// 🛡️ PROTOCOLO "CONTRA-ATAQUE": ANULA O ZOOM DO NAVEGADOR
+// ======================================================
+
+function forcarEscalaOriginal() {
+    // 1. Descobre o nível de zoom que o navegador aplicou
+    // (Se estiver 100%, o valor é 1. Se estiver 150%, é 1.5)
+    var zoomNavegador = window.devicePixelRatio;
+
+    // 2. Calcula o inverso para "desfazer" o zoom
+    // Ex: Se o navegador aumentou (1.5), nós diminuímos (0.66)
+    var zoomInverso = (1 / zoomNavegador);
+
+    // 3. Aplica no corpo da página
+    document.body.style.zoom = zoomInverso;
+
+    // (Correção para Firefox que não aceita 'zoom')
+    if (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) {
+         document.body.style.transform = "scale(" + zoomInverso + ")";
+         document.body.style.transformOrigin = "0 0";
+         document.body.style.width = (100 * zoomNavegador) + "%";
+         document.body.style.height = (100 * zoomNavegador) + "%";
+    }
+}
+
+// Roda assim que abrir
+forcarEscalaOriginal();
+
+// Roda toda vez que o usuário tentar mudar o zoom (resize)
+window.addEventListener('resize', forcarEscalaOriginal);
+
+// Mantém os bloqueios de teclado/mouse para evitar spam
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '=')) e.preventDefault();
+}, { passive: false });
+
+document.addEventListener('wheel', function(e) {
+    if (e.ctrlKey) e.preventDefault();
+}, { passive: false });
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // === LÓGICA DE SORTEIO (VERSÃO IMAGEM) ===
+function rolarDestino() {
+    let overlay = document.getElementById('overlay-ritual');
+    let grimorioImg = document.getElementById('grimorio-img'); // Pega a imagem
+    let texto = document.getElementById('texto-ritual');
+
+    // 1. PREPARAR O RITUAL
+    overlay.style.display = 'flex';
+    // Reseta as classes e aplica a entrada suave
+    grimorioImg.className = 'grimorio-imagem anim-entrada'; 
+    texto.innerText = "Invocando o destino...";
+    texto.style.color = "#fff";
+
+    // 2. CALCULAR A SORTE (nos bastidores)
+    let sorte = Math.random() * 100;
+    let numeroTrevos = 3;
+    let lista = magiasComuns;
+    let classeAura = 'aura-comum'; // Classe CSS do brilho
+
+    if (sorte >= 99.0) { 
+        numeroTrevos = 5; lista = magiasProibidas; classeAura = 'aura-proibida';
+    } else if (sorte >= 94.0) { 
+        numeroTrevos = 4; lista = magiasRaras; classeAura = 'aura-rara';
+    } else {
+        numeroTrevos = 3; lista = magiasComuns; classeAura = 'aura-comum';
+    }
+
+    let magiaSorteada = lista[Math.floor(Math.random() * lista.length)];
+
+    // 3. AUMENTAR A TENSÃO (Após 1.5 segundos)
+    setTimeout(() => {
+        texto.innerText = "A Mana está reagindo!";
+        // Aplica a vibração e a aura da cor certa na imagem
+    }, 1500);
+
+   // ... (início da função igual) ...
+
+    // ... (o começo da função continua igual) ...
+
+    // ... (parte inicial da função rolarDestino igual) ...
+
+    // 4. O CLÍMAX (Agora com Margem de Segurança)
+    setTimeout(() => {
+        // A. Cria o Flash
+        let flash = document.createElement('div');
+        flash.style.position = 'fixed'; 
+        flash.style.top = '0'; flash.style.left = '0';
+        flash.style.width = '100%'; flash.style.height = '100%';
+        flash.style.backgroundColor = 'white'; 
+        flash.style.zIndex = '20001'; // Fica por cima de tudo
+        
+        // Aumentei para 2.0s para garantir que ninguém veja a troca
+        flash.style.animation = 'flash-branco 2.0s forwards';
+        document.body.appendChild(flash);
+
+        // B. A TROCA INVISÍVEL
+        // Esperamos 1000ms (1 segundo).
+        // Como o flash fica branco sólido dos 15% (300ms) até 85% (1700ms),
+        // em 1000ms é IMPOSSÍVEL ver o livro sumindo.
+        setTimeout(() => {
+            
+            // 1. Preenche os dados
+            let campoMagia = document.getElementById('quiz_magia');
+            let campoTrevos = document.getElementById('quiz_trevos');
+            campoMagia.value = magiaSorteada;
+            campoTrevos.value = numeroTrevos + " ♣";
+
+            // 2. Cores e Estilos
+            if (numeroTrevos === 3) { campoTrevos.style.backgroundColor = "#0a0806"; campoTrevos.style.color = "#0088ff"; }
+            else if (numeroTrevos === 4) { campoTrevos.style.backgroundColor = "#0a0806"; campoTrevos.style.color = "#ffd700"; }
+            else if (numeroTrevos === 5) { campoTrevos.style.backgroundColor = "#000"; campoTrevos.style.color = "#ff0000"; alert("⚠️ ALERTA: 5 FOLHAS!"); }
+
+            // 3. TCHAU GRIMÓRIO (Agora é seguro)
+            overlay.style.display = 'none'; 
+grimorioImg.className = `grimorio-imagem anim-tremer ${classeAura}`;
+        }, 1000); // Exatamente na metade do flash
+
+        // C. Limpa o flash no final
+        setTimeout(() => {
+            flash.remove();
+        }, 2100); 
+
+    }, 3500); // Tempo de espera inicial (mantido)
+}
+   </script>
+
+
+<div id="overlay-ritual" class="ritual-overlay" style="display: none;">
+    <div class="ritual-container">
+        <img id="grimorio-img" 
+             src="icones-ficha/grimorio__.png" 
+             alt="Grimório Mágico" 
+             class="grimorio-imagem">
+        
+        <h2 id="texto-ritual" class="texto-ritual">Invocando...</h2>
+    </div>
+</div>
+
 
 </body>
 </html>
