@@ -1,20 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="stylesheet" href="avatar.css">
+    <link rel="stylesheet" href="recorte.css">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+
     <meta charset="UTF-8">
     <title>Ficha Magos & Grimórios - Completa</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
         body {
-            background-color: #525659;
-            margin: 0;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow: auto; 
-        }
+    /* Cor de fundo de segurança (caso a imagem não carregue) */
+    background-color: #1a1a1a;
+    
+    /* --- AQUI VAI SUA IMAGEM --- */
+    background-image: url('background.jpg'); 
+    
+    /* --- O SEGREDO PARA FICAR PERFEITO --- */
+    
+    /* 1. Cobre toda a tela sem repetir */
+    background-size: cover; 
+    
+    /* 2. A imagem fica PARADA enquanto você rola a ficha (Efeito Parallax) */
+    background-attachment: fixed; 
+    
+    /* 3. Centraliza a imagem */
+    background-position: center;
+    
+    /* Outros ajustes necessários */
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
 
         .ficha-wrapper {
             position: relative;
@@ -44,7 +74,10 @@
             box-sizing: border-box;
             line-height: 100%;
             transition: top 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), left 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
+            resize: none; /* Isso remove o elemento de aumentar tamanho da image_85d236.png */
+            overflow: auto; /* Mantém a barra de rolagem se o texto for maior que o campo, mas sem o ícone */
+
+        }
         
         .campo-num { text-align: center; }
 
@@ -288,7 +321,7 @@ input[type=number] {
 </head>
 <body>
 
-    <div class="ficha-wrapper">
+    <div class="ficha-wrapper" id="pag1">
         <img src="fundo1_clover.png" class="ficha-img" id="bg_pag1">
 
         <input type="text" id="ficha_jogador" class="campo" style="top: 560px; left: 192px; width: 643px; height: 43px;" placeholder="Nome do Jogador">
@@ -307,7 +340,18 @@ input[type=number] {
         <input type="text" id="ficha_altura" class="campo campo-num" style="top: 1131px; left: 1888px; width: 178px; height: 43px;" placeholder="Alt">
         <input type="text" id="ficha_peso" class="campo campo-num" style="top: 1131px; left: 2119px; width: 179px; height: 43px;" placeholder="Peso">
     
+
+
+    <div class="avatar-container" style="top: 532px; left: 918px; width: 651px; height: 641px;" 
+     onclick="document.getElementById('input_avatar').click()" 
+     title="Clique para adicionar a foto">
     
+    <img id="img_personagem" src="" alt="" style="background-color: transparent;">
+    
+    <input type="file" id="input_avatar" accept="image/*" onchange="processarAvatar(event)">
+</div>
+
+
 
 <style>
    /* --- CORREÇÃO FINAL DAS PERÍCIAS (LETRAS GRANDES E VISÍVEIS) --- */
@@ -487,7 +531,40 @@ input, textarea {
 
     </div>
 
-    <div class="ficha-wrapper">
+
+
+
+
+
+
+
+
+
+<div class="ficha-wrapper" id="pag4">
+    <img src="fundo4_clover.png" class="fundo-ficha" alt="Fundo Página 4">
+    
+    <textarea id="nota_campo1" class="campo" style="top: 512px; left: 269px; width: 848px; height: 2044px;" placeholder="Histórico ou Descrição Longa..."></textarea>
+    
+    <textarea id="nota_campo2" class="campo" style="top: 513px; left: 1361px; width: 848px; height: 572px;" placeholder="Campo 2"></textarea>
+    <textarea id="nota_campo3" class="campo" style="top: 1249px; left: 1361px; width: 848px; height: 572px;" placeholder="Campo 3"></textarea>
+    <textarea id="nota_campo4" class="campo" style="top: 1983px; left: 1361px; width: 848px; height: 572px;" placeholder="Campo 4"></textarea>
+    
+    <textarea id="nota_campo5" class="campo" style="top: 2719px; left: 269px; width: 848px; height: 572px;" placeholder="Campo 5"></textarea>
+    <textarea id="nota_campo6" class="campo" style="top: 2719px; left: 1361px; width: 848px; height: 572px;" placeholder="Campo 6"></textarea>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="ficha-wrapper" id="pag2">
     <img src="fundo2_clover.png" class="ficha-img" id="bg_pag2">
 
     <input type="text" id="inv_cobre" class="campo centro" style="top: 631px; left: 241px; width: 418px; height: 69px;" placeholder="Cobre">
@@ -661,7 +738,7 @@ input, textarea {
     <textarea id="notas_aventura" class="campo" style="top: 2919px; left: 194px; width: 2098px; height: 503px; resize: none; border: none; background: transparent; padding: 20px;" placeholder="Anotações da jornada..."></textarea>
 </div>
 
-    <div class="ficha-wrapper">
+    <div class="ficha-wrapper" id="pag3">
     <img src="fundo3_clover.png" class="ficha-img" id="bg_pag3">
 
     <input type="text" id="mag_trevos" class="campo centro" style="top: 518px; left: 559px; width: 138px; height: 48px;" placeholder="0">
@@ -797,45 +874,26 @@ window.onload = function() {
     }
 
 
-// Verifica se o Reino já foi escolhido na memória
-    let reinoSalvo = localStorage.getItem('mg_reino');
+// // Verifica se o Reino já foi escolhido na memória
+let reinoSalvo = localStorage.getItem('mg_reino');
 
-    if (!reinoSalvo) {
-        // === QUIZ INICIAL (Aparece se for a primeira vez) ===
-        // Pequeno atraso para garantir que a página carregou visualmente antes do prompt
-        setTimeout(() => {
-            alert("Bem-vindo ao Grimório! Vamos configurar sua ficha.");
+if (!reinoSalvo) {
+    // === CONFIGURAÇÃO AUTOMÁTICA (Sem mensagens chatas) ===
+    
+    // 1. Define Clover como reino padrão automaticamente
+    let reino = "Clover"; 
+    localStorage.setItem('mg_reino', reino);
+    aplicarReino(reino);
 
-            let escolhaReino = prompt("De qual Reino é o seu Grimório?\n\n1 - Clover (Trevo) ♣️\n2 - Diamond (Diamante) ♦️\n3 - Heart (Coração) ♥️\n4 - Spade (Espada) ♠️\n\nDigite o número:");
+    // 2. Define valores vazios ou padrão para não dar erro no sistema
+    localStorage.setItem('mg_ficha_nome', ""); 
+    localStorage.setItem('mg_ficha_nivel', "1");
 
-            let reino = "Clover"; 
-            if (escolhaReino == "2") reino = "Diamond";
-            else if (escolhaReino == "3") reino = "Heart";
-            else if (escolhaReino == "4") reino = "Spade";
-            
-            localStorage.setItem('mg_reino', reino);
-            aplicarReino(reino);
-
-            let nome = prompt("Qual o nome do seu personagem?");
-            if (nome) {
-                document.getElementById('ficha_nome').value = nome;
-                localStorage.setItem('mg_ficha_nome', nome); // Usa a chave correta do seu mapa
-            }
-
-            let nivel = prompt("Qual o nível inicial?");
-            if (nivel) {
-                document.getElementById('ficha_nivel').value = nivel;
-                localStorage.setItem('mg_ficha_nivel', nivel);
-            }
-
-            alert("Ficha criada! Agora preencha os atributos.");
-            // Recarrega para aplicar tudo e limpar os prompts da tela
-           
-        }, 100);
-    } else {
-        // Se já tem reino salvo, apenas aplica o visual
-        aplicarReino(reinoSalvo);
-    }
+    console.log("Grimório configurado automaticamente como Clover.");
+} else {
+    // Se já tem reino salvo, apenas aplica o visual
+    aplicarReino(reinoSalvo);
+}
 
 
     // Salvar ao digitar (Para não perder dados)
@@ -1500,8 +1558,37 @@ function aplicarReino(reino) {
 
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="menu.js"></script>
+<script src="calculadora.js"></script>
+<script src="exportar.js"></script>
+<script src="dados.js"></script>
+<script src="paginas.js"></script>
+<script src="avatar.js"></script>
 
 
+
+
+<div id="modal-recorte" class="modal-overlay-grimorio" style="display: none;">
+    <div class="modal-box-grimorio">
+        <h2 class="titulo-recorte">Definir Retrato</h2>
+        
+        <div class="area-cropper">
+            <img id="imagem-para-cortar" src="" style="max-width: 100%; display: block;">
+        </div>
+
+        <div class="botoes-recorte">
+            <button onclick="cancelarRecorte()" class="btn-recorte btn-cancelar">
+                Cancelar
+            </button>
+            <button onclick="confirmarRecorte()" class="btn-recorte btn-confirmar">
+                Salvar Retrato
+            </button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
